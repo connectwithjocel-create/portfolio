@@ -867,6 +867,20 @@ h2{gap:0}
 .ft .muted{color:inherit;opacity:.85}
 :root[data-mode=dark] .pm .ph i{color:#9E3F0A!important}
 @media (max-width:760px){.hero .arch.hp{max-width:230px;margin-top:4px}}
+/* tools strip v2: plain logos that keep moving; tighter corners site-wide */
+.tools-band{margin-top:36px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tools-band .marquee{margin:0;padding:0}
+.mq-track{gap:44px;animation-duration:55s}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:running}
+.mq-item{gap:10px;padding:0;background:none;border:0;box-shadow:none;font:600 15px var(--b);color:var(--ink)}
+.mq-item .lg{border-radius:6px}
+@keyframes mq{to{transform:translateX(calc(-50% - 22px))}}
+:root{--r:10px}
+.btn,.ft,.sg,.nav-a,.mode,.mail,.dlg-x,.tsearch input,.ribbon{border-radius:8px}
+.chip,.pill,.capw .kick,.toast{border-radius:6px}
+.frame .box,.browser,.fld input,.fld select,.fld textarea{border-radius:8px}
+.svc-grid article,.astats,.plan,.faq details.q,.pcard{border-radius:var(--r)}
+nav.tabs a{border-radius:8px}
 </style>
 </head>
 <body>
@@ -1258,7 +1272,7 @@ V.dashboard = () => `
   </div>
   <div class="arch hp"><img class="cut" src="assets/jocel-cutout.png" alt="Portrait of Jocel Jualo" width="395" height="597"></div>
  </div>
- <div class="block">${head('Tools I use hands-on', '', 'var(--orange)')}<div class="marquee" role="region" aria-label="Tools I use hands-on" tabindex="0"><div class="mq-track">${[...HANDS, ...HANDS].map((t, n) => `<span class="mq-item"${n >= HANDS.length ? ' aria-hidden="true"' : ''}>${logo(t[0], t[1], t[2], 30)}${esc(t[0])}</span>`).join('')}</div></div><p class="mq-more"><a href="#toolkit">See all ${TOOLS.reduce((n, g) => n + g[2].length, 0)} tools ${ic('arrow',14)}</a></p></div>
+ <div class="block tools-band"><div class="marquee" role="region" aria-label="Tools I use"><div class="mq-track">${[...HANDS, ...HANDS].map((t, n) => `<span class="mq-item"${n >= HANDS.length ? ' aria-hidden="true"' : ''}>${logo(t[0], t[1], t[2], 30)}${esc(t[0])}</span>`).join('')}</div></div></div>
  <div class="block">${head('Featured websites', '', 'var(--orange)')}${featuredSites()}
   <p style="margin-top:14px"><a class="btn b-line" href="#websites">See all 10 websites ${ic('arrow',16)}</a></p></div>
  <div class="block">${head('GoHighLevel builds', '', 'var(--pink)')}${carousel('dashCar', GHL_SCREENS.slice(0,4), {chips:false})}</div>
