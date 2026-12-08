@@ -881,6 +881,13 @@ h2{gap:0}
 .frame .box,.browser,.fld input,.fld select,.fld textarea{border-radius:8px}
 .svc-grid article,.astats,.plan,.faq details.q,.pcard{border-radius:var(--r)}
 nav.tabs a{border-radius:8px}
+/* tools strip v3: big logos only */
+.tools-band{border:0;padding:26px 0}
+.mq-track{gap:64px;align-items:center;animation-duration:45s}
+.mq-item{height:48px;display:inline-flex;align-items:center}
+.mq-item svg{width:44px;height:44px}
+.mq-item b{font:800 22px/1 var(--b);letter-spacing:-.02em;color:var(--ink);opacity:.85}
+@keyframes mq{to{transform:translateX(calc(-50% - 32px))}}
 </style>
 </head>
 <body>
@@ -1209,7 +1216,10 @@ const TOOLS = [
  ['Creative and content','pink',[['Canva','CV','#00B5C8','h','Social graphics, flyers and ad creatives.'],['Photoshop','Ps','#001E36','w','Image editing.'],['Illustrator','Ai','#330000','w','Vector graphics and print pieces.'],['Figma','FG','#A259FF','w','Layouts and design mockups.'],['Premiere Pro','Pr','#00005B','w','Video editing.'],['CapCut','CC','#222','h','Short video edits for reels.']]],
  ['AI tools','green',[['Claude','CL','#C96442','h','Writing, analysis and research.'],['Claude Code','CCo','#8A4B32','h','AI coding help for websites in VS Code.'],['ChatGPT','GPT','#10A37F','h','Drafting, research and brainstorming.'],['Gemini','GE','#4F7DF3','w','AI assistant.'],['Perplexity','PX','#1F9AA8','w','AI research with sources.'],['Midjourney','MJ','#111','w','AI image concepts.'],['v0','v0','#111','w','AI UI prototyping.'],['ElevenLabs','11','#111','w','AI voiceovers.']]]
 ];
-const HANDS = TOOLS.flatMap(g => g[2]).filter(t => t[3] === 'h');
+const HANDS = (() => { // strip order: GoHighLevel first, then real logos with one name-only tool every 3 logos
+ const all = TOOLS.flatMap(g => g[2]), words = all.filter(t => t[3] === 'h' && !LOGOS[t[0]]), marks = all.filter(t => LOGOS[t[0]]);
+ const out = [words.shift()]; marks.forEach((t, i) => { out.push(t); if (i % 3 === 2 && words.length) out.push(words.shift()); }); return out.concat(words);
+})();
 const LV = {h:['Hands-on experience','var(--orange)','Hands-on'], w:['Working knowledge','var(--t-orange)','Working knowledge'], l:['Currently learning','var(--soft)','Learning']};
 
 const FORMATS = [
@@ -1272,7 +1282,7 @@ V.dashboard = () => `
   </div>
   <div class="arch hp"><img class="cut" src="assets/jocel-cutout.png" alt="Portrait of Jocel Jualo" width="395" height="597"></div>
  </div>
- <div class="block tools-band"><div class="marquee" role="region" aria-label="Tools I use"><div class="mq-track">${[...HANDS, ...HANDS].map((t, n) => `<span class="mq-item"${n >= HANDS.length ? ' aria-hidden="true"' : ''}>${logo(t[0], t[1], t[2], 30)}${esc(t[0])}</span>`).join('')}</div></div></div>
+ <div class="block tools-band"><div class="marquee" role="region" aria-label="Tools I use"><div class="mq-track">${[...HANDS, ...HANDS].map((t, n) => `<span class="mq-item"${n >= HANDS.length ? ' aria-hidden="true"' : ` role="img" aria-label="${esc(t[0])}"`} title="${esc(t[0])}">${LOGOS[t[0]] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#${LOGOS[t[0]][0]}" d="${LOGOS[t[0]][1]}"/></svg>` : `<b aria-hidden="true">${esc(t[0])}</b>`}</span>`).join('')}</div></div></div>
  <div class="block">${head('Featured websites', '', 'var(--orange)')}${featuredSites()}</div>
  <div class="block">${head('GoHighLevel builds', '', 'var(--pink)')}${carousel('dashCar', GHL_SCREENS.slice(0,4), {chips:false})}</div>
  ${cta('Ready to hand off the backend?','Message me on WhatsApp or send an inquiry.')}`;
