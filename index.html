@@ -1241,6 +1241,12 @@ main.wrap{padding-bottom:72px}
 .xrows.show{padding:0}
 .xrow::before{background:var(--g)!important}
 .xl .xi{background:var(--g)!important;color:#fff!important;border-radius:12px;box-shadow:0 10px 18px -10px rgba(110,60,190,.7)}
+.xr2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.xr2 li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--tc) 7%,var(--card));border:1px solid color-mix(in srgb,var(--tc) 22%,var(--line));font-size:13.5px;line-height:1.4;transition:transform .2s,box-shadow .2s}
+.xr2 li:hover{transform:translateY(-2px);box-shadow:0 12px 22px -16px rgba(110,60,190,.6)}
+.xr2 .xb{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--g);color:#fff;box-shadow:0 8px 14px -8px rgba(110,60,190,.7)}
+.xr2 .xb svg{width:16px;height:16px;padding:0;background:none;color:#fff;margin:0}
+@media (max-width:760px){.xr2{grid-template-columns:1fr}}
 .chip .cl img{width:14px;height:14px;object-fit:contain;border-radius:3px}
 @keyframes sup-run{from{left:40px}to{left:calc(100% - (100% - 64px)/5 + 40px)}}
 .sup li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:22px 18px 20px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:74px;box-shadow:0 18px 36px -30px rgba(110,60,190,.55);transition:transform .25s,box-shadow .25s}
@@ -1807,9 +1813,9 @@ V.experience = () => `
    ['flow','Today','CRM, websites and marketing','GoHighLevel, WordPress and content']
   ].map(([i,k,t,d], n) => `<li style="--g:${XP_G[n]};--i:${n}"><span class="sup-ic">${ic(i,22,2)}</span><small>${k}</small><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div>
  <div class="block">${head('Highlights','','var(--blue)')}
-  <div class="card show xrows">${XP.map((x, n) => `<div class="xrow" style="${cv(x.c)};--g:${XP_G[n]}">
+  <div class="card show xrows">${XP.map((x, n) => `<div class="xrow" style="${cv(x.c)};--g:${XP_G[n]};--tc:${['#EC4899','#8B5CF6','#3B82F6','#F97316'][n]}">
    <div class="xl"><span class="xi">${ic(x.i,20,2)}</span><div><h3>${x.t}</h3><p>${x.d}</p></div><div class="chips">${x.tools.map(xchip).join('')}</div></div>
-   <ul class="xr">${x.items.map(([, t]) => `<li>${ic('check',15,2.4)}<span>${t}</span></li>`).join('')}</ul></div>`).join('')}</div></div>`;
+   <ul class="xr xr2">${x.items.map(([i, t]) => `<li><span class="xb">${ic(i,15,2.2)}</span><span>${t}</span></li>`).join('')}</ul></div>`).join('')}</div></div>`;
 
 V.toolkit = () => `
  ${banner('sky','grid','Toolkit','The platforms I already work in.')}
