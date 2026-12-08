@@ -1773,7 +1773,6 @@ V['creative-studio'] = () => `
 ], {label:'Ad samples'})}</div></div>
  <div class="block">${head('What I support','','var(--blue)')}
   <ol class="sup">${SUP.map(([i,t,d,tools], n) => `<li style="--g:${XP_G[n]};--i:${n}"><span class="sup-ic">${ic(i,22,2)}</span><small>Step ${n+1}</small><h3>${t}</h3><p>${d}</p>${tools.length ? `<span class="sup-tl">${tools.map(x => logo(x,'GS','#0F9D58',22)).join('')}</span>` : ''}</li>`).join('')}</ol>
-  <p class="muted" style="font-size:13.5px;margin-top:14px">Offered as support alongside your marketing lead. Results depend on budget, offer and market, so none are claimed.</p>
  </div>
  <div class="block" id="seo">${head('Search and local SEO','','var(--sky)')}
   <div class="seo">
