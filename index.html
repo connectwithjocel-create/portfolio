@@ -1226,6 +1226,59 @@ main.wrap{padding-bottom:72px}
 .wsc-acts .btn{min-height:40px;padding:0 16px;font-size:13.5px}
 @media (max-width:1100px){.wsg{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.wsc-stage{padding:18px 24% 26px 14px}.wsc-body{grid-template-columns:1fr}.wsc-acts{grid-column:1;grid-row:auto;flex-direction:row}.wsc-acts .btn{flex:1}}
+/* ===== Creative, Ads and SEO ===== */
+.cs-jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.cs-jump button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--b);cursor:pointer;transition:all .2s}
+.cs-jump button:hover{background:var(--g1);color:#fff;border-color:transparent}
+.sup{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative;counter-reset:s}
+.sup::before{content:"";position:absolute;z-index:2;left:8%;right:8%;top:13px;height:3px;border-radius:3px;background:linear-gradient(90deg,#F472B6,#8B5CF6,#3B82F6,#F97316,#14B8A6);opacity:.6}
+.sup::after{content:"";position:absolute;z-index:2;top:8px;left:8%;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #C026D3,0 0 16px 4px rgba(192,38,211,.5);animation:sup-run 6s linear infinite!important}
+@keyframes sup-run{from{left:8%}to{left:calc(92% - 13px)}}
+.sup li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:0 18px 20px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:6px;box-shadow:0 18px 36px -30px rgba(110,60,190,.55);transition:transform .25s,box-shadow .25s}
+.sup li:hover{transform:translateY(-4px);box-shadow:0 26px 44px -26px rgba(110,60,190,.6)}
+.sup-ic{display:grid;place-items:center;width:56px;height:56px;margin:-6px 0 14px;border-radius:16px;color:#fff;background:var(--g);box-shadow:0 12px 22px -10px rgba(110,60,190,.7);transform:translateY(-14px);margin-bottom:0;position:relative;z-index:3}
+.sup small{font:700 11px var(--b);letter-spacing:.08em;text-transform:uppercase;color:#C026D3}
+.sup h3{margin:4px 0 6px;font:600 16px/1.3 var(--b);color:var(--ink)}
+.sup p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.sup-tl{display:flex;gap:6px;margin-top:auto;padding-top:14px}
+.sup-tl .lg{border-radius:7px}
+:root[data-mode=dark] .sup small{color:#F0ABFC}
+.seo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;margin-top:18px;align-items:stretch}
+.seo-mock{position:relative;padding:22px;border-radius:18px;background:radial-gradient(120% 90% at 0% 0%,rgba(56,189,248,.22),transparent 60%),linear-gradient(135deg,#EEF4FF,#F6ECFF);border:1px solid var(--line);overflow:hidden}
+:root[data-mode=dark] .seo-mock{background:linear-gradient(135deg,#25305A,#3A2752)}
+.sm-q{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:99px;background:#fff;color:#5F6368;box-shadow:0 6px 18px -10px rgba(30,27,58,.4);font:500 14px var(--b)}
+.sm-t{overflow:hidden;white-space:nowrap;border-right:2px solid #C026D3;width:0;animation:sm-type 7s steps(19) infinite!important}
+@keyframes sm-type{0%{width:0}35%,85%{width:19ch}100%{width:0}}
+.sm-map{position:relative;height:110px;margin:14px 0 0;border-radius:14px 14px 0 0;background:linear-gradient(135deg,#E3F0E3,#E8EEF6);background-image:linear-gradient(90deg,rgba(255,255,255,.9) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.9) 2px,transparent 2px),linear-gradient(135deg,#DCEBDD,#E3EAF4);background-size:46px 46px,46px 46px,auto}
+.sm-map i{position:absolute;width:10px;height:10px;border-radius:50%;background:#9AA0A6;border:2px solid #fff}
+.sm-map .p1{left:18%;top:30%}.sm-map .p2{left:70%;top:62%}.sm-map .p3{left:82%;top:22%}
+.sm-pin{position:absolute;left:44%;top:22%;display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--g1);color:#fff;box-shadow:0 8px 16px -6px rgba(192,38,211,.8);animation:sm-drop 2.4s ease-in-out infinite!important}
+.sm-pin svg{transform:rotate(45deg)}
+@keyframes sm-drop{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.sm-biz{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:0 0 14px 14px;background:#fff;font:400 12.5px var(--b);color:#5F6368;box-shadow:0 14px 26px -18px rgba(30,27,58,.5)}
+.sm-biz b{font:600 15px var(--b);color:#1A0DAB}
+.sm-st{color:#F59E0B;letter-spacing:1px}.sm-st em{font-style:normal;color:#5F6368;letter-spacing:0;margin-left:4px}
+.sm-act{display:flex;gap:8px;margin-top:8px}
+.sm-act span{padding:5px 12px;border-radius:99px;border:1px solid #DADCE0;color:#1A73E8;font-weight:600}
+.sm-org{display:flex;flex-direction:column;gap:5px;margin-top:12px;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 14px 26px -18px rgba(30,27,58,.5)}
+.sm-org small{font-size:11.5px;color:#188038}
+.sm-org b{font:600 14px var(--b);color:#1A0DAB}
+.sm-org span{height:7px;border-radius:4px;background:#ECEDF1}.sm-org span:last-child{width:70%}
+.seo-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.seo-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 36px -32px rgba(110,60,190,.55);transition:transform .25s,border-color .25s}
+.seo-list li:hover{transform:translateX(4px);border-color:#E9A8F5}
+.seo-list .lg{width:40px;height:40px;border-radius:11px;padding:7px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.seo-list h3{margin:0 0 3px;font:600 15.5px var(--b);color:var(--ink)}
+.seo-list p{margin:0;font-size:13.5px;color:var(--muted)}
+.seo-ok{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#5EEAD4,#14B8A6)}
+.seo-g{position:relative;display:grid;place-items:center;width:40px;height:40px;color:#C026D3}
+.seo-g svg:first-child{position:absolute;inset:0;transform:rotate(-90deg)}
+.seo-g circle{fill:none;stroke:var(--soft);stroke-width:3.5}
+.seo-g .v{stroke:url(#none);stroke:#C026D3;stroke-linecap:round;stroke-dasharray:94.2;stroke-dashoffset:94.2;animation:seo-fill 3s ease-out infinite alternate!important}
+@keyframes seo-fill{to{stroke-dashoffset:8}}
+@media (max-width:1250px){.sup{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}.sup::before,.sup::after{display:none}}
+@media (max-width:980px){.seo{grid-template-columns:1fr}}
+@media (max-width:640px){.sup{grid-template-columns:1fr}.seo-list li{grid-template-columns:auto minmax(0,1fr)}.seo-ok{display:none}}
 </style>
 </head>
 <body>
@@ -1247,8 +1300,7 @@ main.wrap{padding-bottom:72px}
  <section class="view" id="v-about" data-view="about" aria-label="About"></section>
  <section class="view" id="v-real-estate" data-view="real-estate" aria-label="Real Estate and GoHighLevel"></section>
  <section class="view" id="v-websites" data-view="websites" aria-label="Websites"></section>
- <section class="view" id="v-creative-studio" data-view="creative-studio" aria-label="Creative Studio"></section>
- <section class="view" id="v-ads" data-view="ads" aria-label="Google and FB Ads"></section>
+ <section class="view" id="v-creative-studio" data-view="creative-studio" aria-label="Creative, Ads and SEO"></section>
  <section class="view" id="v-experience" data-view="experience" aria-label="Experience"></section>
  <section class="view" id="v-toolkit" data-view="toolkit" aria-label="Toolkit"></section>
  <section class="view" id="v-partnership" data-view="partnership" aria-label="Partnership"></section>
@@ -1430,7 +1482,7 @@ function mountCarousel(id, items){
 /* ---------- content data ---------- */
 const TABS = [
  ['dashboard','Dashboard','blue'],['about','About','pink'],['real-estate','Real Estate & GHL','blue'],['websites','Websites','orange'],
- ['creative-studio','Creative Studio','pink'],['ads','Ads and SEO','yellow'],['experience','Experience','green'],['toolkit','Toolkit','sky'],['partnership','Rates and contact','blue']
+ ['creative-studio','Creative, Ads & SEO','pink'],['experience','Experience','green'],['toolkit','Toolkit','sky'],['partnership','Rates and contact','blue']
 ];
 
 const SITES = [
@@ -1693,16 +1745,27 @@ V.websites = () => `
  <div class="wsg" id="siteGrid"></div>
  `;
 
+const SUP = [
+ ['users','Audience research','Who to reach and where, before money is spent.',[]],
+ ['mega','Campaign setup','Facebook, Instagram and Google search campaigns, audiences and keywords.',['Meta Ads','Google Ads']],
+ ['web','Landing page','Pages that match the ad and make it easy to inquire.',[]],
+ ['flow','Lead workflow','Every ad lead tagged, followed up and tracked in the CRM.',['GoHighLevel']],
+ ['chart','Reporting','Simple reports you can act on.',[]]
+];
+const SEO = [
+ ['Google Search Console','Site verification, sitemaps and indexing checks.'],
+ ['Bing Webmaster Tools','Sitemaps and visibility on Bing.'],
+ ['Google Business Profile','Local profile updates and consistency.'],
+ ['speed','On-page and speed: Titles, descriptions, headings and page speed.']
+];
 V['creative-studio'] = () => `
- ${banner('pink','palette','Creative Studio','Flyers, social posts and web banners for 10 brands.')}
- <div class="block" id="brands" style="margin-top:28px">
+ ${banner('pink','palette','Creative, Ads and SEO','Graphics for 10 brands, ad campaign support and local search.')}
+ <nav class="cs-jump" aria-label="On this page">${[['brands','palette','Graphics'],['ads','mega','Ads'],['seo','search','SEO']].map(([id,i,l]) => `<button type="button" data-to="${id}">${ic(i,15,2)}${l}</button>`).join('')}</nav>
+ <div class="block" id="brands">${head('Graphics','','var(--pink)')}
   <div class="seg" id="gType" role="tablist" aria-label="Graphic type" style="margin-top:14px">${[['flyer','Flyers','file'],['post','Social media posts','image'],['banner','Web banners','web']].map(([k,l,i],n) => `<button class="sg" type="button" role="tab" data-t="${k}" aria-selected="${n===0}">${ic(i,16)}${l}</button>`).join('')}</div>
   <div class="filters" id="brandF" role="group" aria-label="Filter by brand"><button class="ft" type="button" style="--c:var(--ink)" data-b="all" aria-pressed="true">All brands</button>${BRANDS.map(b => `<button class="ft" type="button" style="--c:var(--${b[3]})" data-b="${b[0]}" aria-pressed="false">${esc(b[1].replace(/ (Roofing & Exteriors|Garage Door Co\.|Properties|Plumbing Co\.|Plumbing|Heating & Cooling|Excavation & Sitework|Living|Logistics)$/, ''))}</button>`).join('')}</div>
-  <div class="card gal" id="gal" aria-live="polite"></div></div>`;
-
-V.ads = () => `
- ${banner('yellow','mega','Ads and SEO','Campaign support from setup to reporting, and getting found in search.')}
- <div class="block" style="margin-top:28px">${carousel('adsCar', [
+  <div class="card gal" id="gal" aria-live="polite"></div></div>
+ <div class="block" id="ads">${head('Ad campaigns','','var(--purple)')}<div style="margin-top:16px">${carousel('adsCar', [
  {title:'Tactic set-up tracker', img:'assets/ads/ads-tactic-setup-tracker.jpg', w:1393, h:617, kicker:'Campaign tracking', desc:'Every tactic tracked from not started to live, with owner, due date and campaign link.', tools:['Monday.com']},
  {title:'Ad group targeting', img:'assets/ads/ads-ad-group-targeting.jpg', w:1380, h:771, kicker:'Programmatic', desc:'Targeting rails set up per ad group: environment, brand safety, geography, frequency and supply.', tools:['The Trade Desk']},
  {title:'Campaigns and ad groups', img:'assets/ads/ads-ad-group-list.jpg', w:1380, h:748, kicker:'Programmatic', desc:'Ad groups with status, budget and pacing, managed in one view.', tools:['The Trade Desk']},
@@ -1714,20 +1777,22 @@ V.ads = () => `
  {title:'Account overview', img:'assets/ads/ads-google-overview.jpg', w:966, h:451, kicker:'Google Ads', desc:'Clicks, conversions, cost per conversion and cost over time.', tools:['Google Ads']},
  {title:'Campaign results', img:'assets/ads/ads-google-campaigns.jpg', w:1012, h:383, kicker:'Google Ads', desc:'Clicks, CTR, conversions and cost per conversion by campaign.', tools:['Google Ads']},
  {title:'Conversion segments', img:'assets/ads/ads-google-segments.jpg', w:1019, h:438, kicker:'Google Ads', desc:'Conversions broken down by segment under each campaign.', tools:['Google Ads']}
-], {label:'Ad samples'})}</div>
+], {label:'Ad samples'})}</div></div>
  <div class="block">${head('What I support','','var(--blue)')}
- <div class="g3" style="margin-top:16px">${[
-  ['blue','mega','Facebook and Instagram ads','Setup, audiences and lead campaigns.'],
-  ['yellow','search','Google search campaigns','Setup and keyword research.'],
-  ['pink','users','Audience research','Who to reach and where, before money is spent.'],
-  ['green','web','Landing page optimization','Pages that match the ad and make it easy to inquire.'],
-  ['purple','flow','Lead generation workflows','Every ad lead tagged, followed up and tracked in the CRM.'],
-  ['orange','chart','Reporting','Simple reports you can act on.']
- ].map(([c,i,t,d]) => `<div class="card fc" style="${cv(c)}"><span class="xi">${ic(i,18)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
- <p class="muted" style="font-size:13.5px;margin-top:14px">Offered as support alongside your marketing lead. Results depend on budget, offer and market, so none are claimed.</p>
+  <ol class="sup">${SUP.map(([i,t,d,tools], n) => `<li style="--g:${XP_G[n]};--i:${n}"><span class="sup-ic">${ic(i,22,2)}</span><small>Step ${n+1}</small><h3>${t}</h3><p>${d}</p>${tools.length ? `<span class="sup-tl">${tools.map(x => logo(x,'GS','#0F9D58',22)).join('')}</span>` : ''}</li>`).join('')}</ol>
+  <p class="muted" style="font-size:13.5px;margin-top:14px">Offered as support alongside your marketing lead. Results depend on budget, offer and market, so none are claimed.</p>
  </div>
- <div class="block">${head('Search and local SEO','','var(--sky)')}
-  <div class="g4" style="margin-top:16px">${[['sky','search','Google Search Console','Site verification, sitemaps and indexing checks.'],['green','globe','Bing Webmaster Tools','Sitemaps and visibility on Bing.'],['blue','home','Google Business Profile','Local profile updates and consistency.'],['orange','chart','On-page and speed','Titles, descriptions, headings and page speed.']].map(([c,i,t,d]) => `<div class="card fc" style="${cv(c)}"><span class="xi">${ic(i,18)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></div>`;
+ <div class="block" id="seo">${head('Search and local SEO','','var(--sky)')}
+  <div class="seo">
+   <div class="seo-mock" aria-hidden="true">
+    <div class="sm-q">${ic('search',16,2)}<span class="sm-t">roof repair near me</span></div>
+    <div class="sm-map"><i class="p1"></i><i class="p2"></i><i class="p3"></i><span class="sm-pin">${ic('home',14,2.2)}</span></div>
+    <div class="sm-biz"><b>Your Business</b><span class="sm-st">★★★★★ <em>Reviews</em></span><span>Open now · Service area · Website</span><div class="sm-act"><span>Call</span><span>Directions</span><span>Website</span></div></div>
+    <div class="sm-org"><small>yourbusiness.com › services</small><b>Roof Repair and Inspections | Your Business</b><span></span><span></span></div>
+   </div>
+   <ul class="seo-list">${SEO.map(([n,d]) => `<li>${n === 'speed' ? `<span class="seo-g"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15"/></svg>${ic('chart',14,2.2)}</span>` : logo(n,'',`#fff`,40)}<div><h3>${n === 'speed' ? 'On-page and speed' : n}</h3><p>${n === 'speed' ? d.split(': ')[1] : d}</p></div><span class="seo-ok">${ic('check',14,2.6)}</span></li>`).join('')}</ul>
+  </div>
+ </div>`;
 
 V.experience = () => `
  ${banner('green','brief','Experience','6+ years supporting real estate teams, agencies and business owners.')}
@@ -1835,6 +1900,7 @@ function mountView(k){
 function show(hash){
  let [k, sub] = (hash || '').replace('#','').split('/');
  if (k === 'ghl-crm') k = 'real-estate';
+ if (k === 'ads' || k === 'seo') { sub = k; k = 'creative-studio'; }
  if (!V[k]) {
   const target = k && document.getElementById(k);
   if (target) { const host = target.closest('.view'); if (host) { show('#' + host.dataset.view); target.scrollIntoView(); return; } }
@@ -1848,6 +1914,7 @@ function show(hash){
  sub = sub || pendingSub; pendingSub = null;
  if (k === 'about' && sub) selectAbout(sub);
  scrollTo({top:0, behavior:'auto'});
+ if (k === 'creative-studio' && sub) { const t = document.getElementById(sub); if (t) t.scrollIntoView(); }
  document.title = (k === 'dashboard' ? 'Jocel Jualo' : TABS.find(t => t[0] === k)[1] + ' · Jocel Jualo') + ' | Real Estate VA & GoHighLevel Specialist';
 }
 addEventListener('hashchange', () => show(location.hash));
@@ -1957,8 +2024,10 @@ INIT['creative-studio'] = el => {
  $('#brandF', el).addEventListener('click', e => { const t = e.target.closest('.ft'); if (t) { gb = t.dataset.b; drawG(); } });
  $$('[data-jump="brands"]', el).forEach(x => x.addEventListener('click', () => { if (x.dataset.gt) { gt = x.dataset.gt; drawG(); } $('#brands').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }));
  drawG();
+ mountAds();
+ $('.cs-jump', el).addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) document.getElementById(b.dataset.to).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
 };
-INIT.ads = () => mountCarousel('adsCar', [
+const mountAds = () => mountCarousel('adsCar', [
  {title:'Tactic set-up tracker', img:'assets/ads/ads-tactic-setup-tracker.jpg', w:1393, h:617, kicker:'Campaign tracking', desc:'Every tactic tracked from not started to live, with owner, due date and campaign link.', tools:['Monday.com']},
  {title:'Ad group targeting', img:'assets/ads/ads-ad-group-targeting.jpg', w:1380, h:771, kicker:'Programmatic', desc:'Targeting rails set up per ad group: environment, brand safety, geography, frequency and supply.', tools:['The Trade Desk']},
  {title:'Campaigns and ad groups', img:'assets/ads/ads-ad-group-list.jpg', w:1380, h:748, kicker:'Programmatic', desc:'Ad groups with status, budget and pacing, managed in one view.', tools:['The Trade Desk']},
