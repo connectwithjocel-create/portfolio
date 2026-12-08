@@ -1087,6 +1087,9 @@ nav.tabs a[aria-current=page] svg{color:#C026D3}
 :root[data-mode=dark] nav.tabs a[aria-current=page]{background:var(--g1);color:#fff}
 :root[data-mode=dark] nav.tabs a[aria-current=page] svg{color:#fff}
 header .me img{box-shadow:0 0 0 2px var(--card),0 0 0 4px #C026D3}
+.bposts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:14px}
+.bposts img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 20px -12px rgba(30,27,58,.45);transition:transform .25s}
+.bcard:hover .bposts img:nth-child(2){transform:translateY(-6px)}
 </style>
 </head>
 <body>
@@ -1478,20 +1481,12 @@ V.dashboard = () => {
  const tg = [['CRM and real estate',[0,1,2]],['Websites and SEO',[3,4]],['Marketing and creative',[5,8]],['Operations and automation',[6,7]],['AI tools',[9]]].map(([n, ix]) => [n, ix.reduce((a, k) => a + TOOLS[k][2].length, 0)]);
  const tsum = tg.reduce((a, x) => a + x[1], 0); let acc = 0;
  const cone = tg.map(([, n], k) => { const a = acc; acc += n / tsum * 100; return `${GC[k]} ${a.toFixed(2)}% ${acc.toFixed(2)}%`; }).join(',');
- const kpi = (i, g, v, l, sub) => `<div class="dx-kpi"><span class="dx-kic" style="background:${g}">${ic(i,22,2)}</span><div><small>${l}</small><b>${v}</b><em>${sub}</em></div></div>`;
  const hd = (t, go, lab) => `<header class="dx-h"><h2>${t}</h2>${go ? `<a class="dx-go" href="#${go}" aria-label="${lab}">${ic('arrow',16,2)}</a>` : ''}</header>`;
  return `<div class="dx">
  <div class="dhead"><div><small class="dx-eye">Real Estate VA · GoHighLevel Specialist</small><h1>Hi, I’m <em>Jocel.</em></h1><p class="lead">I run the backend for property businesses: organized leads, automated follow-up and websites that convert.</p></div><div class="dcta">${talkBtn()}</div></div>
- <div class="dx-kpis">
-  ${kpi('brief','linear-gradient(135deg,#F472B6,#EC4899)','6+ years','Experience','as a Virtual Assistant')}
-  ${kpi('flow','linear-gradient(135deg,#C084FC,#8B5CF6)',GHL_SCREENS.length,'GoHighLevel builds','workflows, pipelines, bots')}
-  ${kpi('layers','linear-gradient(135deg,#60A5FA,#3B82F6)',tsum,'Tools','used hands-on or daily')}
-  ${kpi('check','linear-gradient(135deg,#FDBA74,#F97316)',SERVICES.length,'Service areas','admin to automation')}
- </div>
  <div class="toolbar"><div class="tb-lab"><small>My stack</small><b>Tools I work with</b></div><div class="marquee" role="region" aria-label="Tools I work with (scrolling; focus to pause)" tabindex="0"><div class="mq-track">${[...HANDS, ...HANDS].map((t, n) => `<span class="mq-item"${n >= HANDS.length ? ' aria-hidden="true"' : ''}>${LOGOS[t[0]] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#${LOGOS[t[0]][0]}" d="${LOGOS[t[0]][1]}"/></svg>` : logo(t[0], t[1], t[2], 22)}${esc(t[0])}</span>`).join('')}</div></div></div>
  <div class="dx-grid">
   <section class="dx-card dx-ghl">${hd('GoHighLevel builds','ghl-crm','Open GHL and CRM')}
-   <div class="dx-chips">${ghl.map(([k, n], c) => `<span><i style="background:${GC[c]}"></i><b>${n}</b>${esc(k)}</span>`).join('')}</div>
    <div class="dx-ghl-in"><ul class="dx-bars">${ghl.map(([k, n], c) => `<li><span>${esc(k)}</span><i><u style="width:${(n / gmax * 100).toFixed(1)}%;background:linear-gradient(90deg,${GC[c]}99,${GC[c]})"></u></i><b>${n}</b></li>`).join('')}</ul>
    <div class="bshots">${[0,17,27].map(i => `<img src="${GHL_SCREENS[i].img}" alt="" loading="lazy">`).join('')}</div></div>
   </section>
@@ -1507,7 +1502,7 @@ V.dashboard = () => {
    <div class="dx-fun">${[['New lead','Form, chat or ad'],['Instant follow-up','SMS and email'],['Appointment booked','Calendar and reminders'],['Deal or lease signed','Pipeline closed']].map(([t, d], k) => `<div style="--w:${100 - k * 14}%;--g:${['linear-gradient(90deg,#3B82F6,#6366F1)','linear-gradient(90deg,#8B5CF6,#A855F7)','linear-gradient(90deg,#EC4899,#F43F5E)','linear-gradient(90deg,#F97316,#FB923C)'][k]}"><b>${t}</b><small>${d}</small></div>`).join('')}</div>
   </section>
   ${bcard('real-estate','home','Real Estate','Leasing, listings, maintenance and rentals.','re', `<div class="rburst" aria-hidden="true"><span class="rb-ring">${ic('home',26)}${RE_TOOLS.map((n, i, a) => { const t = TOOLS.flatMap(g => g[2]).find(x => x[0] === n), r = i / a.length * 2 * Math.PI; return `<span class="rb-tile" style="--x:${Math.sin(r).toFixed(3)};--y:${(-Math.cos(r)).toFixed(3)};--i:${i}" title="${esc(n)}">${logo(t[0], t[1], t[2], 30)}</span>`; }).join('')}</span><span class="rb-tag">Real Estate VA</span></div>`)}
-  ${bcard('creative-studio','palette','Creative Studio','Flyers, posts and banners.','cr', `<div class="bfan">${['sonoran','velora','alderpeak'].map(id => `<img src="${BIMG(id,'flyer')}" alt="" loading="lazy">`).join('')}</div>`)}
+  ${bcard('creative-studio','palette','Creative Studio','Flyers, posts and banners.','cr', `<div class="bposts">${[['sonoran',1],['velora',1],['alderpeak',2],['lumeridge',1],['ironcurrent',1],['aervanta',1]].map(([id,n]) => `<img src="${BIMG(id,'post',n)}" alt="" loading="lazy">`).join('')}</div>`)}
   ${bcard('ads','mega','Ads and SEO','Campaign support and local search.','ads', `<img class="bshot1" src="assets/ads/ads-google-overview.jpg" alt="" loading="lazy">`)}
   ${bcard('about','user','About me','Real Estate VA and GoHighLevel Specialist. 6+ years.','me', `<img class="bme" src="assets/jocel-cutout.png" alt="" loading="lazy">`)}
   ${bcard('partnership','dollar','Rates','Part-time, full-time or fixed projects.','rate', `<div class="brate"><b>$8–15</b><span>per hour</span></div>`)}
