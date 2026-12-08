@@ -1760,23 +1760,16 @@ const SEO = [
 ];
 V['creative-studio'] = () => `
  ${banner('pink','palette','Creative, Ads and SEO','Graphics for 10 brands, ad campaign support and local search.')}
- <nav class="cs-jump" aria-label="On this page">${[['brands','palette','Graphics'],['ads','mega','Ads'],['seo','search','SEO']].map(([id,i,l]) => `<button type="button" data-to="${id}">${ic(i,15,2)}${l}</button>`).join('')}</nav>
  <div class="block" id="brands">${head('Graphics','','var(--pink)')}
   <div class="seg" id="gType" role="tablist" aria-label="Graphic type" style="margin-top:14px">${[['flyer','Flyers','file'],['post','Social media posts','image'],['banner','Web banners','web']].map(([k,l,i],n) => `<button class="sg" type="button" role="tab" data-t="${k}" aria-selected="${n===0}">${ic(i,16)}${l}</button>`).join('')}</div>
-  <div class="filters" id="brandF" role="group" aria-label="Filter by brand"><button class="ft" type="button" style="--c:var(--ink)" data-b="all" aria-pressed="true">All brands</button>${BRANDS.map(b => `<button class="ft" type="button" style="--c:var(--${b[3]})" data-b="${b[0]}" aria-pressed="false">${esc(b[1].replace(/ (Roofing & Exteriors|Garage Door Co\.|Properties|Plumbing Co\.|Plumbing|Heating & Cooling|Excavation & Sitework|Living|Logistics)$/, ''))}</button>`).join('')}</div>
   <div class="card gal" id="gal" aria-live="polite"></div></div>
  <div class="block" id="ads">${head('Ad campaigns','','var(--purple)')}<div style="margin-top:16px">${carousel('adsCar', [
  {title:'Tactic set-up tracker', img:'assets/ads/ads-tactic-setup-tracker.jpg', w:1393, h:617, kicker:'Campaign tracking', desc:'Every tactic tracked from not started to live, with owner, due date and campaign link.', tools:['Monday.com']},
  {title:'Ad group targeting', img:'assets/ads/ads-ad-group-targeting.jpg', w:1380, h:771, kicker:'Programmatic', desc:'Targeting rails set up per ad group: environment, brand safety, geography, frequency and supply.', tools:['The Trade Desk']},
- {title:'Campaigns and ad groups', img:'assets/ads/ads-ad-group-list.jpg', w:1380, h:748, kicker:'Programmatic', desc:'Ad groups with status, budget and pacing, managed in one view.', tools:['The Trade Desk']},
  {title:'Optimization tracker', img:'assets/ads/ads-optimization-tracker.jpg', w:1426, h:592, kicker:'Reporting', desc:'Optimization log with impressions before and after, CTR, daily budget and spend.', tools:['Google Sheets']},
- {title:'Account board', img:'assets/ads/ads-account-board.jpg', w:1433, h:599, kicker:'Operations', desc:'Accounts by tier with onboarding, syncs, time tracking and renewal dates.', tools:['Monday.com']},
- {title:'Call details', img:'assets/ads/ads-google-call-details.jpg', w:710, h:497, kicker:'Google Ads', desc:'Call report by start time, duration, caller and call source.', tools:['Google Ads']},
  {title:'Performance insights', img:'assets/ads/ads-google-insights.jpg', w:970, h:504, kicker:'Google Ads', desc:'Conversion value, cost and ROAS compared against the previous period.', tools:['Google Ads']},
- {title:'Budget pacing', img:'assets/ads/ads-google-budget-insights.jpg', w:972, h:525, kicker:'Google Ads', desc:'Budget pacing insights to catch campaigns that are limited or underspending.', tools:['Google Ads']},
  {title:'Account overview', img:'assets/ads/ads-google-overview.jpg', w:966, h:451, kicker:'Google Ads', desc:'Clicks, conversions, cost per conversion and cost over time.', tools:['Google Ads']},
- {title:'Campaign results', img:'assets/ads/ads-google-campaigns.jpg', w:1012, h:383, kicker:'Google Ads', desc:'Clicks, CTR, conversions and cost per conversion by campaign.', tools:['Google Ads']},
- {title:'Conversion segments', img:'assets/ads/ads-google-segments.jpg', w:1019, h:438, kicker:'Google Ads', desc:'Conversions broken down by segment under each campaign.', tools:['Google Ads']}
+ {title:'Campaign results', img:'assets/ads/ads-google-campaigns.jpg', w:1012, h:383, kicker:'Google Ads', desc:'Clicks, CTR, conversions and cost per conversion by campaign.', tools:['Google Ads']}
 ], {label:'Ad samples'})}</div></div>
  <div class="block">${head('What I support','','var(--blue)')}
   <ol class="sup">${SUP.map(([i,t,d,tools], n) => `<li style="--g:${XP_G[n]};--i:${n}"><span class="sup-ic">${ic(i,22,2)}</span><small>Step ${n+1}</small><h3>${t}</h3><p>${d}</p>${tools.length ? `<span class="sup-tl">${tools.map(x => logo(x,'GS','#0F9D58',22)).join('')}</span>` : ''}</li>`).join('')}</ol>
@@ -2004,41 +1997,28 @@ INIT.websites = el => {
  // touch screens can't hover: auto-scroll previews while they're on screen
  if (matchMedia('(hover: none)').matches) { const o = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('auto', e.isIntersecting)), {threshold:.5}); $$('.wsc', el).forEach(c => o.observe(c)); }
 };
+const PICKS = {flyer:[['alderpeak'],['liftforge'],['lumeridge'],['sonoran'],['velora']], post:[['sonoran',1],['velora',1],['alderpeak',2],['lumeridge',1],['aervanta',1]], banner:[['alderpeak',1],['lumeridge',1],['velora',1]]};
 INIT['creative-studio'] = el => {
- let gt = 'flyer', gb = 'all';
- const TL = {flyer:['Flyer','flyers'], post:['Social media post','social media posts'], banner:['Web banner','web banners']};
+ let gt = 'flyer';
+ const TL = {flyer:'Flyer', post:'Social media post', banner:'Web banner'};
  const drawG = () => {
-  const list = [];
-  BRANDS.filter(b => gb === 'all' || b[0] === gb).forEach(b => {
-   if (gt === 'flyer') list.push({src:BIMG(b[0],'flyer'), cap:b[1] + ' · Flyer'});
-   else b[4].forEach((h, i) => list.push({src:BIMG(b[0], gt, i + 1), cap:h + ' · ' + b[1] + ' · ' + TL[gt][0]}));
-  });
+  const list = PICKS[gt].map(([id, n]) => { const b = BRANDS.find(x => x[0] === id); return {src:BIMG(id, gt, n), cap:b[1] + ' · ' + TL[gt]}; });
   GLIST = list;
-  const site = gb !== 'all' && SITES.find(x => x.id === gb);
-  $('#gal').innerHTML = `<div class="gal-top"><p class="muted" style="margin:0;font-size:13.5px"><b style="color:var(--ink)">${list.length} ${TL[gt][1]}</b>${gb === 'all' ? ' across 10 brands' : ' for ' + esc(BRANDS.find(x => x[0] === gb)[1])}. Click any graphic to view it larger.</p>${site ? `<a class="btn sm b-line" href="${esc(site.url)}" target="_blank" rel="noopener">View the website ${ic('ext',14)}</a>` : ''}</div>
-   <div class="gg g-${gt}">${list.map((x, i) => `<button class="gi" type="button" data-gl="${i}"><img src="${x.src}" alt="${esc(x.cap)}" loading="lazy">${gb === 'all' ? `<span class="gcap">${esc(x.cap.split(' · ').slice(-2, -1)[0] || '')}</span>` : ''}</button>`).join('')}</div>`;
+  $('#gal').innerHTML = `<div class="gg g-${gt}">${list.map((x, i) => `<button class="gi" type="button" data-gl="${i}"><img src="${x.src}" alt="${esc(x.cap)}" loading="lazy"><span class="gcap">${esc(x.cap.split(' · ')[0])}</span></button>`).join('')}</div>`;
   $$('#gType .sg').forEach(x => x.setAttribute('aria-selected', x.dataset.t === gt));
-  $$('#brandF .ft').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === gb));
  };
  $('#gType', el).addEventListener('click', e => { const t = e.target.closest('.sg'); if (t) { gt = t.dataset.t; drawG(); } });
- $('#brandF', el).addEventListener('click', e => { const t = e.target.closest('.ft'); if (t) { gb = t.dataset.b; drawG(); } });
  $$('[data-jump="brands"]', el).forEach(x => x.addEventListener('click', () => { if (x.dataset.gt) { gt = x.dataset.gt; drawG(); } $('#brands').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }));
  drawG();
  mountAds();
- $('.cs-jump', el).addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) document.getElementById(b.dataset.to).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
 };
 const mountAds = () => mountCarousel('adsCar', [
  {title:'Tactic set-up tracker', img:'assets/ads/ads-tactic-setup-tracker.jpg', w:1393, h:617, kicker:'Campaign tracking', desc:'Every tactic tracked from not started to live, with owner, due date and campaign link.', tools:['Monday.com']},
  {title:'Ad group targeting', img:'assets/ads/ads-ad-group-targeting.jpg', w:1380, h:771, kicker:'Programmatic', desc:'Targeting rails set up per ad group: environment, brand safety, geography, frequency and supply.', tools:['The Trade Desk']},
- {title:'Campaigns and ad groups', img:'assets/ads/ads-ad-group-list.jpg', w:1380, h:748, kicker:'Programmatic', desc:'Ad groups with status, budget and pacing, managed in one view.', tools:['The Trade Desk']},
  {title:'Optimization tracker', img:'assets/ads/ads-optimization-tracker.jpg', w:1426, h:592, kicker:'Reporting', desc:'Optimization log with impressions before and after, CTR, daily budget and spend.', tools:['Google Sheets']},
- {title:'Account board', img:'assets/ads/ads-account-board.jpg', w:1433, h:599, kicker:'Operations', desc:'Accounts by tier with onboarding, syncs, time tracking and renewal dates.', tools:['Monday.com']},
- {title:'Call details', img:'assets/ads/ads-google-call-details.jpg', w:710, h:497, kicker:'Google Ads', desc:'Call report by start time, duration, caller and call source.', tools:['Google Ads']},
  {title:'Performance insights', img:'assets/ads/ads-google-insights.jpg', w:970, h:504, kicker:'Google Ads', desc:'Conversion value, cost and ROAS compared against the previous period.', tools:['Google Ads']},
- {title:'Budget pacing', img:'assets/ads/ads-google-budget-insights.jpg', w:972, h:525, kicker:'Google Ads', desc:'Budget pacing insights to catch campaigns that are limited or underspending.', tools:['Google Ads']},
  {title:'Account overview', img:'assets/ads/ads-google-overview.jpg', w:966, h:451, kicker:'Google Ads', desc:'Clicks, conversions, cost per conversion and cost over time.', tools:['Google Ads']},
- {title:'Campaign results', img:'assets/ads/ads-google-campaigns.jpg', w:1012, h:383, kicker:'Google Ads', desc:'Clicks, CTR, conversions and cost per conversion by campaign.', tools:['Google Ads']},
- {title:'Conversion segments', img:'assets/ads/ads-google-segments.jpg', w:1019, h:438, kicker:'Google Ads', desc:'Conversions broken down by segment under each campaign.', tools:['Google Ads']}
+ {title:'Campaign results', img:'assets/ads/ads-google-campaigns.jpg', w:1012, h:383, kicker:'Google Ads', desc:'Clicks, CTR, conversions and cost per conversion by campaign.', tools:['Google Ads']}
 ]);
 INIT.experience = () => {};
 INIT.toolkit = el => {
