@@ -962,6 +962,10 @@ nav.tabs a{border-radius:8px}
 .marquee:focus-within .mq-track{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.mq-track,.toolbar .mq-track{animation-duration:110s!important}}
 .apanel.card{box-shadow:none!important}
+.apanel h1 em{font-style:normal;color:#D9581A}
+:root[data-mode=dark] .apanel h1 em{color:#F26A21}
+.expect.x3 div{--c:#F26A21!important}
+@media (max-width:700px){.about .arch{max-width:190px}}
 </style>
 </head>
 <body>
@@ -1363,12 +1367,12 @@ V.about = () => `
   <aside class="pcard"><div class="arch"><span class="chim" aria-hidden="true"></span><div class="ph-in"><div class="ph-in2"><img src="assets/jocel-portrait.jpg" alt="Portrait of Jocel Jualo" width="316" height="378"></div></div></div>
    <h2>Jocel Jualo</h2><p class="role">Real Estate VA · GoHighLevel Specialist</p>
    <ul class="pfacts"><li><i>${ic('brief',16)}</i><span><small>Experience</small><b>6+ years as a VA</b></span></li><li><i>${ic('award',16)}</i><span><small>Education</small><b>BS Mining Engineering</b></span></li><li><i>${ic('globe',16)}</i><span><small>Based in</small><b>Philippines · remote</b></span></li></ul>
-   <div class="pbtn">${talkBtn()}${pagerBtn()}</div></aside>
+   <div class="pbtn">${talkBtn()}${pagerBtn()}<a class="btn b-line" href="assets/Jocel-Jualo-Resume.pdf" target="_blank" rel="noopener">${ic('file',16)}View resume</a></div></aside>
   <div>
    <div class="seg" role="tablist" aria-label="About Jocel">${[['who-i-am','Who I Am','user'],['my-background','My Background','award'],['what-i-handle','What I Handle','layers']].map(([k,l,i],n) => `<button class="sg" role="tab" type="button" id="at-${k}" aria-controls="ap-${k}" aria-selected="${n===0}" data-k="${k}">${ic(i,16)}${l}</button>`).join('')}</div>
    <div class="card apanel" style="margin-top:14px">
     <div role="tabpanel" id="ap-who-i-am" aria-labelledby="at-who-i-am">
-     <h1>Organized. Dependable. Technical.</h1>
+     <h1>Organized. Dependable. <em>Technical.</em></h1>
      <p>I’m a <b>Virtual Assistant for real estate operations and GoHighLevel</b>. Mining engineer by degree, VA by choice for 6+ years.</p>
      <p>I set up GHL subaccounts, build pipelines, manage listings, coordinate transactions, write nurture sequences and keep websites current, so owners can focus on growth.</p>
      <p>Outside work, I’m a church leader who loves encouraging people to live with purpose.</p>
