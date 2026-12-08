@@ -862,7 +862,7 @@ h2{gap:0}
 .mq-more{margin:12px 0 0;font:600 13.5px var(--b)}
 .mq-more a{display:inline-flex;align-items:center;gap:6px;color:var(--accent-ink);text-decoration:none}
 .mq-more a:hover{text-decoration:underline}
-@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto;-webkit-mask:none;mask:none}}
+
 .ft small{color:inherit}
 .ft .muted{color:inherit;opacity:.85}
 :root[data-mode=dark] .pm .ph i{color:#9E3F0A!important}
@@ -956,6 +956,11 @@ nav.tabs a{border-radius:8px}
  main.wrap{padding-top:44px}
 }
 .bstack img{object-position:left center}
+/* tools strip always scrolls, even with reduced motion on (owner's request); keyboard focus pauses it */
+.mq-track,.toolbar .mq-track{animation:mq 80s linear infinite!important}
+.marquee:hover .mq-track{animation-play-state:running!important}
+.marquee:focus-within .mq-track{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.mq-track,.toolbar .mq-track{animation-duration:110s!important}}
 </style>
 </head>
 <body>
@@ -1341,7 +1346,7 @@ const V = {};
 const bcard = (go, icon, title, desc, area, inner = '') => `<a class="bcard" href="#${go}" style="grid-area:${area}"><span class="bi">${ic(icon,18)}</span><h3>${title}</h3><p>${desc}</p>${inner}</a>`;
 V.dashboard = () => `
  <div class="dhead"><div><h1>Hi, I’m <em>Jocel.</em></h1><p class="lead">I run the backend for property businesses: organized leads, automated follow-up and websites that convert.</p></div><div class="dcta">${talkBtn()}</div></div>
- <div class="toolbar"><div class="tb-lab"><small>My stack</small><b>Tools I work with</b></div><div class="marquee" role="region" aria-label="Tools I work with"><div class="mq-track">${[...HANDS, ...HANDS].map((t, n) => `<span class="mq-item"${n >= HANDS.length ? ' aria-hidden="true"' : ''}>${LOGOS[t[0]] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#${LOGOS[t[0]][0]}" d="${LOGOS[t[0]][1]}"/></svg>` : logo(t[0], t[1], t[2], 22)}${esc(t[0])}</span>`).join('')}</div></div></div>
+ <div class="toolbar"><div class="tb-lab"><small>My stack</small><b>Tools I work with</b></div><div class="marquee" role="region" aria-label="Tools I work with (scrolling; focus to pause)" tabindex="0"><div class="mq-track">${[...HANDS, ...HANDS].map((t, n) => `<span class="mq-item"${n >= HANDS.length ? ' aria-hidden="true"' : ''}>${LOGOS[t[0]] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#${LOGOS[t[0]][0]}" d="${LOGOS[t[0]][1]}"/></svg>` : logo(t[0], t[1], t[2], 22)}${esc(t[0])}</span>`).join('')}</div></div></div>
  <div class="bento">
   ${bcard('ghl-crm','flow','GoHighLevel and CRM','Workflows, pipelines, chat bots and forms from my builds.','ghl', `<div class="bshots">${[0,17,27].map(i => `<img src="${GHL_SCREENS[i].img}" alt="" loading="lazy">`).join('')}</div>`)}
   ${bcard('websites','web','Websites','10 live sites, each with its own brand.','web', `<div class="bstack">${['alderpeak','lumeridge','liftforge'].map(id => `<img src="${BIMG(id,'banner',1)}" alt="" loading="lazy">`).join('')}</div>`)}
