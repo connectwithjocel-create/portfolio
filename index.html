@@ -1273,8 +1273,7 @@ V.dashboard = () => `
   <div class="arch hp"><img class="cut" src="assets/jocel-cutout.png" alt="Portrait of Jocel Jualo" width="395" height="597"></div>
  </div>
  <div class="block tools-band"><div class="marquee" role="region" aria-label="Tools I use"><div class="mq-track">${[...HANDS, ...HANDS].map((t, n) => `<span class="mq-item"${n >= HANDS.length ? ' aria-hidden="true"' : ''}>${logo(t[0], t[1], t[2], 30)}${esc(t[0])}</span>`).join('')}</div></div></div>
- <div class="block">${head('Featured websites', '', 'var(--orange)')}${featuredSites()}
-  <p style="margin-top:14px"><a class="btn b-line" href="#websites">See all 10 websites ${ic('arrow',16)}</a></p></div>
+ <div class="block">${head('Featured websites', '', 'var(--orange)')}${featuredSites()}</div>
  <div class="block">${head('GoHighLevel builds', '', 'var(--pink)')}${carousel('dashCar', GHL_SCREENS.slice(0,4), {chips:false})}</div>
  ${cta('Ready to hand off the backend?','Message me on WhatsApp or send an inquiry.')}`;
 
