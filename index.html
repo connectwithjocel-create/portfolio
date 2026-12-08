@@ -1127,6 +1127,47 @@ html.intro-on{overflow:hidden}
 @media (max-width:600px){.xp-grid{grid-template-columns:1fr}}
 /* breathing room at the bottom of every page */
 main.wrap{padding-bottom:72px}
+/* ===== Real Estate & GHL: workflow-builder canvas ===== */
+.wf{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(color-mix(in srgb,#A855F7 26%,transparent) 1px,transparent 1.6px) 0 0/18px 18px,color-mix(in srgb,#A855F7 4%,var(--card));box-shadow:0 18px 40px -28px rgba(110,60,190,.45)}
+.wf-top{display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+.wf-ic0{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;background:var(--g1)}
+.wf-pub{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:99px;font:600 12px var(--b);color:#0F766E;background:#CCFBF1}
+.wf-pub i{width:7px;height:7px;border-radius:50%;background:#14B8A6;box-shadow:0 0 0 3px #14B8A633;animation:wf-blink 1.6s ease-in-out infinite!important}
+:root[data-mode=dark] .wf-pub{background:#134E4A;color:#5EEAD4}
+.wf-flow{list-style:none;margin:0;padding:34px 34px 36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:58px 52px}
+.wf-n{position:relative;padding:14px 16px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 26px -18px rgba(90,40,150,.55)}
+.wf-n:nth-child(-n+4){grid-row:1}
+.wf-n:nth-child(5){grid-row:2;grid-column:4}.wf-n:nth-child(6){grid-row:2;grid-column:3}.wf-n:nth-child(7){grid-row:2;grid-column:2}.wf-n:nth-child(8){grid-row:2;grid-column:1}
+.wf-k{display:inline-block;margin-bottom:10px;padding:3px 9px;border-radius:99px;font:700 10.5px var(--b);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--g)}
+.wf-row{display:flex;gap:12px;align-items:flex-start}
+.wf-ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--g);box-shadow:0 10px 18px -10px rgba(120,40,160,.7)}
+.wf-n h3{margin:0 0 4px;font:600 15px/1.3 var(--b);color:var(--ink)}
+.wf-n p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.wf-n[data-k=Goal]{border-color:color-mix(in srgb,#14B8A6 55%,var(--line));box-shadow:0 0 0 4px color-mix(in srgb,#14B8A6 14%,transparent),0 12px 26px -18px rgba(90,40,150,.55)}
+/* connectors: marching dashes show the direction a lead travels */
+.wf-n:not(:last-child)::after{content:"";position:absolute;z-index:0;background:repeating-linear-gradient(90deg,#C026D3 0 7px,transparent 7px 13px);background-size:13px 2px;animation:wf-dash .7s linear infinite!important}
+.wf-n:nth-child(-n+3)::after{top:50%;left:100%;width:52px;height:2px}
+.wf-n:nth-child(4)::after{left:50%;top:100%;width:2px;height:58px;background:repeating-linear-gradient(180deg,#C026D3 0 7px,transparent 7px 13px);background-size:2px 13px;animation-name:wf-dash-v!important}
+.wf-n:nth-child(n+5):not(:last-child)::after{top:50%;right:100%;width:52px;height:2px;animation-direction:reverse!important}
+.wf-n:not(:last-child)::before{content:"";position:absolute;z-index:1;width:9px;height:9px;border-radius:50%;background:#C026D3;box-shadow:0 0 0 4px color-mix(in srgb,#C026D3 20%,transparent)}
+.wf-n:nth-child(-n+3)::before{top:calc(50% - 4px);left:calc(100% + 47px)}
+.wf-n:nth-child(4)::before{left:calc(50% - 4px);top:calc(100% + 53px)}
+.wf-n:nth-child(n+5):not(:last-child)::before{top:calc(50% - 4px);right:calc(100% + 47px)}
+@keyframes wf-dash{to{background-position:13px 0}}
+@keyframes wf-dash-v{to{background-position:0 13px}}
+@keyframes wf-blink{50%{opacity:.35}}
+@keyframes wf-in{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.block.in .wf-n{animation:wf-in .5s cubic-bezier(.2,1,.4,1) both!important;animation-delay:calc(var(--i) * 110ms)!important}
+@media (max-width:1100px){
+ .wf-flow{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto;gap:40px;padding:28px 20px 30px}
+ .wf-n:nth-child(n){grid-row:auto;grid-column:auto}
+ .wf-n:nth-child(n):not(:last-child)::after{left:50%;right:auto;top:100%;width:2px;height:40px;background:repeating-linear-gradient(180deg,#C026D3 0 7px,transparent 7px 13px);background-size:2px 13px;animation:wf-dash-v .7s linear infinite!important}
+ .wf-n:nth-child(n):not(:last-child)::before{left:calc(50% - 4px);right:auto;top:calc(100% + 35px)}
+}
+.dcta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dx .dcta .b-line{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 16px -10px rgba(90,40,150,.35)}
+.dx .dcta .b-line svg{color:#C026D3}
+.dx .dcta .b-line:hover{border-color:#C026D3}
 </style>
 </head>
 <body>
@@ -1146,8 +1187,7 @@ main.wrap{padding-bottom:72px}
 <main id="main" class="wrap">
  <section class="view" id="v-dashboard" data-view="dashboard" aria-label="Dashboard"></section>
  <section class="view" id="v-about" data-view="about" aria-label="About"></section>
- <section class="view" id="v-real-estate" data-view="real-estate" aria-label="Real Estate"></section>
- <section class="view" id="v-ghl-crm" data-view="ghl-crm" aria-label="GHL and CRM"></section>
+ <section class="view" id="v-real-estate" data-view="real-estate" aria-label="Real Estate and GoHighLevel"></section>
  <section class="view" id="v-websites" data-view="websites" aria-label="Websites"></section>
  <section class="view" id="v-creative-studio" data-view="creative-studio" aria-label="Creative Studio"></section>
  <section class="view" id="v-ads" data-view="ads" aria-label="Google and FB Ads"></section>
@@ -1159,7 +1199,7 @@ main.wrap{padding-bottom:72px}
 
 <footer class="site"><div class="wrap fgrid" hidden>
  <div><a class="me" href="#dashboard"><img src="assets/jocel-portrait.jpg" alt="" width="40" height="40"><span><b>Jocel Jualo</b><small>Real Estate VA. GoHighLevel Specialist.</small></span></a><p class="muted" style="font-size:13.5px;max-width:36ch;margin:0">Supporting real estate businesses through organized operations, connected systems and purposeful digital solutions.</p></div>
- <div><h4>Work</h4><ul><li><a href="#real-estate">Real Estate</a></li><li><a href="#ghl-crm">GHL and CRM</a></li><li><a href="#websites">Websites</a></li><li><a href="#creative-studio">Creative Studio</a></li><li><a href="#ads">Google and FB Ads</a></li></ul></div>
+ <div><h4>Work</h4><ul><li><a href="#real-estate">Real Estate &amp; GHL</a></li><li><a href="#websites">Websites</a></li><li><a href="#creative-studio">Creative Studio</a></li><li><a href="#ads">Google and FB Ads</a></li></ul></div>
  <div><h4>About</h4><ul><li><a href="#about">About me</a></li><li><a href="#experience">Experience</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#partnership">Partnership and rates</a></li><li><a href="assets/Jocel-Jualo-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li></ul></div>
  <div><h4>Contact</h4><ul><li><a id="ftWa" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:connectwithjocel@gmail.com">connectwithjocel@gmail.com</a></li><li><span class="muted">Philippines · remote</span></li></ul></div>
 </div><div class="wrap fb"><span>© <span id="yr">2026</span> Jocel Jualo. All rights reserved.</span><span><button class="linkbtn" type="button" data-open="pvDlg">Privacy Policy</button></span></div></footer>
@@ -1331,7 +1371,7 @@ function mountCarousel(id, items){
 
 /* ---------- content data ---------- */
 const TABS = [
- ['dashboard','Dashboard','blue'],['about','About','pink'],['real-estate','Real Estate','blue'],['ghl-crm','GHL and CRM','purple'],['websites','Websites','orange'],
+ ['dashboard','Dashboard','blue'],['about','About','pink'],['real-estate','Real Estate & GHL','blue'],['websites','Websites','orange'],
  ['creative-studio','Creative Studio','pink'],['ads','Ads and SEO','yellow'],['experience','Experience','green'],['toolkit','Toolkit','sky'],['partnership','Rates and contact','blue']
 ];
 
@@ -1438,6 +1478,16 @@ const SERVICES = [
 
 const XP_I = ['chat','flow','repeat','search','trend','wrench'];
 const XP_G = ['linear-gradient(135deg,#F472B6,#EC4899)','linear-gradient(135deg,#C084FC,#8B5CF6)','linear-gradient(135deg,#60A5FA,#3B82F6)','linear-gradient(135deg,#FDBA74,#F97316)','linear-gradient(135deg,#5EEAD4,#14B8A6)','linear-gradient(135deg,#F43F5E,#A855F7)'];
+const WF = [
+ ['Setup','layers','Subaccounts','Profile, users, calendars and phone, ready to go.'],
+ ['Trigger','web','Landing pages','Pages that capture leads straight into the CRM.'],
+ ['Trigger','file','Forms and surveys','Leads captured with their answers already attached.'],
+ ['Action','tag','Lead tagging and tracking','Source, status and UTM tracking you can report on.'],
+ ['Action','grid','Pipelines','Every lead visible from inquiry to close.'],
+ ['Action','flow','Workflows','Instant replies, stage moves, reminders and tasks.'],
+ ['Wait','mail','Nurture sequences','Timed SMS and email follow-up that brings leads back.'],
+ ['Goal','cal','Calendars','Booking, confirmations and reminders.']
+];
 const EXPECT = [['Clear communication','Regular updates, so you always know where things stand.','blue'],['Organized workflows','Tasks, files and follow-ups kept in order.','green'],['Dependable follow-through','What we agree on gets done.','orange'],['Attention to detail','Careful with records, messages and data.','pink'],['Adaptability','Quick to learn your tools and your way of working.','purple'],['Practical problem-solving','I look for the fix, not just the flag.','sky']];
 
 const XP = [
@@ -1525,19 +1575,19 @@ V.dashboard = () => {
  <div class="dhead"><div><small class="dx-eye">Real Estate VA · GoHighLevel Specialist</small><h1>Hi, I’m <em>Jocel.</em></h1><p class="lead">I run the backend for property businesses: organized leads, automated follow-up and websites that convert.</p></div><div class="dcta"><button class="btn b-line" type="button" onclick="openIntro()">${ic('play',16,2)}<span>Watch intro</span></button>${talkBtn()}</div></div>
  <div class="toolbar"><div class="tb-lab"><small>My stack</small><b>Tools I work with</b></div><div class="marquee" role="region" aria-label="Tools I work with (scrolling; focus to pause)" tabindex="0"><div class="mq-track">${[...HANDS, ...HANDS].map((t, n) => `<span class="mq-item"${n >= HANDS.length ? ' aria-hidden="true"' : ''}>${LOGOS[t[0]] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#${LOGOS[t[0]][0]}" d="${LOGOS[t[0]][1]}"/></svg>` : logo(t[0], t[1], t[2], 22)}${esc(t[0])}</span>`).join('')}</div></div></div>
  <div class="dx-grid">
-  <section class="dx-card dx-ghl">${hd('GoHighLevel builds','ghl-crm','Open GHL and CRM')}
+  <section class="dx-card dx-ghl">${hd('GoHighLevel builds','real-estate','Open Real Estate and GHL')}
    <div class="dx-ghl-in"><ul class="dx-bars">${ghl.map(([k, n], c) => `<li><span>${esc(k)}</span><i><u style="width:${(n / gmax * 100).toFixed(1)}%;background:linear-gradient(90deg,${GC[c]}99,${GC[c]})"></u></i><b>${n}</b></li>`).join('')}</ul>
    <div class="bshots">${[0,17,27].map(i => `<img src="${GHL_SCREENS[i].img}" alt="" loading="lazy">`).join('')}</div></div>
   </section>
   <section class="dx-card dx-tools">${hd('My toolkit','toolkit','Open Toolkit')}
    <div class="dx-donut-wrap"><div class="dx-dc"><div class="dx-donut" style="background:conic-gradient(${cone})"></div><div class="dx-dl"><b>${tsum}</b><small>Tools</small></div></div>
    <ul class="dx-legend">${tg.map(([n, v], k) => `<li><i style="background:${GC[k]}"></i>${n}<b>${Math.round(v / tsum * 100)}%</b></li>`).join('')}</ul></div>
-   <a class="dx-note" href="#ghl-crm"><span>${ic('chart',20,2)}</span><div><b>GoHighLevel is my daily driver</b><small>CRM, automations, calendars and chat in one place.</small></div>${ic('right',18,2)}</a>
+   <a class="dx-note" href="#real-estate"><span>${ic('chart',20,2)}</span><div><b>GoHighLevel is my daily driver</b><small>CRM, automations, calendars and chat in one place.</small></div>${ic('right',18,2)}</a>
   </section>
   <section class="dx-card dx-sites">${hd('Live websites','websites','Open Websites')}
    <div class="dx-rows">${SITES.slice(0,4).map(x => `<a class="dx-row" href="${x.url}" target="_blank" rel="noopener"><img src="${BIMG(x.id,'banner',1)}" alt="" loading="lazy"><span><b>${esc(x.name)}</b><small>${esc(x.industry)}</small></span>${ic('ext',15,2)}</a>`).join('')}</div>
   </section>
-  <section class="dx-card dx-funnel">${hd('Lead flow I build','ghl-crm','Open GHL and CRM')}
+  <section class="dx-card dx-funnel">${hd('Lead flow I build','real-estate','Open Real Estate and GHL')}
    <div class="dx-fun">${[['New lead','Form, chat or ad'],['Instant follow-up','SMS and email'],['Appointment booked','Calendar and reminders'],['Deal or lease signed','Pipeline closed']].map(([t, d], k) => `<div style="--w:${100 - k * 14}%;--g:${['linear-gradient(90deg,#3B82F6,#6366F1)','linear-gradient(90deg,#8B5CF6,#A855F7)','linear-gradient(90deg,#EC4899,#F43F5E)','linear-gradient(90deg,#F97316,#FB923C)'][k]}"><b>${t}</b><small>${d}</small></div>`).join('')}</div>
   </section>
   ${bcard('real-estate','home','Real Estate','Leasing, listings, maintenance and rentals.','re', `<div class="rburst" aria-hidden="true"><span class="rb-ring">${ic('home',26)}${RE_TOOLS.map((n, i, a) => { const t = TOOLS.flatMap(g => g[2]).find(x => x[0] === n), r = i / a.length * 2 * Math.PI; return `<span class="rb-tile" style="--x:${Math.sin(r).toFixed(3)};--y:${(-Math.cos(r)).toFixed(3)};--i:${i}" title="${esc(n)}">${logo(t[0], t[1], t[2], 30)}</span>`; }).join('')}</span><span class="rb-tag">Real Estate VA</span></div>`)}
@@ -1564,20 +1614,19 @@ V.about = () => `
   <div class="xp-grid">${EXPECT.map(([t,d], n) => `<article class="xp-card" style="--g:${XP_G[n % XP_G.length]}"><span class="xp-n">0${n + 1}</span><span class="xp-ic">${ic(XP_I[n] || 'check',22,2)}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div></div>`;
 
 V['real-estate'] = () => `
- ${banner('blue','home','Real Estate Operations','The day-to-day that keeps a property business moving.')}
+ ${banner('purple','flow','Real Estate and GoHighLevel','Property operations and the CRM automations behind them.')}
+ <div class="block">${head('How a lead moves','Every GoHighLevel piece I set up, connected into one workflow.')}
+  <div class="wf">
+   <div class="wf-top"><span class="wf-ic0">${ic('flow',16,2)}</span><b>Workflow · New lead to booked call</b><span class="wf-pub"><i></i>Published</span></div>
+   <ol class="wf-flow">${WF.map(([k,i,t,d], n) => `<li class="wf-n" data-k="${k}" style="--g:${XP_G[n % XP_G.length]};--i:${n}"><span class="wf-k">${k}</span><div class="wf-row"><span class="wf-ic">${ic(i,20,2)}</span><div><h3>${t}</h3><p>${d}</p></div></div></li>`).join('')}</ol>
+  </div>
+ </div>
+ <div class="block">${head('Tenant journey')}
  <div class="funnel">${[['Inquiry','First questions answered','pink'],['Showing','Showing scheduled','yellow'],['Application','Requirements followed up','green'],['Documents','Documents collected','purple'],['Move-in','A smooth transition','sky']].map(([t,d,c],n) => `<div class="fn" style="${cv(c)}"><i>${n+1}</i><b>${t}</b><span>${d}</span></div>`).join('')}</div>
+ </div>
  <div class="block">${head("My board")}
   <div class="seg" id="boardTabs" role="tablist" aria-label="Board groups" style="margin-top:14px">${Object.keys(BOARD).map((k,n) => `<button class="sg" type="button" role="tab" aria-selected="${n===0}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
-  <table class="board"><thead><tr><th scope="col">Task</th><th scope="col">Area</th><th scope="col">Owner</th></tr></thead><tbody id="boardBody"></tbody></table></div>`;
-
-V['ghl-crm'] = () => `
- ${banner('purple','flow','GoHighLevel and CRM','Subaccounts, pipelines and automations that keep leads moving.')}
- <div class="g4" style="margin-top:22px">${[
-  ['blue','layers','Subaccounts','Profile, users, calendars and phone, ready to go.'],['green','grid','Pipelines','Every lead visible from inquiry to close.'],
-  ['orange','flow','Workflows','Instant replies, stage moves, reminders and tasks.'],['pink','file','Forms and surveys','Leads captured with their answers already attached.'],
-  ['yellow','mail','Nurture sequences','Timed SMS and email follow-up that brings leads back.'],['purple','web','Landing pages','Pages that capture leads straight into the CRM.'],
-  ['sky','tag','Lead tagging and tracking','Source, status and UTM tracking you can report on.'],['red','cal','Calendars','Booking, confirmations and reminders.']
- ].map(([c,i,t,d]) => `<div class="card fc" style="${cv(c)}"><span class="xi">${ic(i,18)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+  <table class="board"><thead><tr><th scope="col">Task</th><th scope="col">Area</th><th scope="col">Owner</th></tr></thead><tbody id="boardBody"></tbody></table></div>
  <div class="block">${head('Inside my builds','', 'var(--blue)')}${carousel('ghlCar', GHL_SCREENS, {label:'GoHighLevel screens', groups:true})}</div>`;
 
 V.websites = () => `
@@ -1727,6 +1776,7 @@ function mountView(k){
 }
 function show(hash){
  let [k, sub] = (hash || '').replace('#','').split('/');
+ if (k === 'ghl-crm') k = 'real-estate';
  if (!V[k]) {
   const target = k && document.getElementById(k);
   if (target) { const host = target.closest('.view'); if (host) { show('#' + host.dataset.view); target.scrollIntoView(); return; } }
@@ -1808,8 +1858,8 @@ INIT['real-estate'] = el => {
  const draw = k => { $('#boardBody').innerHTML = BOARD[k].map(([t,a,c]) => `<tr><td>${esc(t)}</td><td><span class="st" style="background:var(--${c});color:${ON[c] || '#fff'}">${esc(a)}</span></td><td><img src="assets/jocel-portrait.jpg" alt="Jocel" width="32" height="32"></td></tr>`).join(''); $$('#boardTabs .sg').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k)); };
  $('#boardTabs', el).addEventListener('click', e => { const b = e.target.closest('.sg'); if (b) draw(b.dataset.k); });
  draw('Leasing');
+ mountCarousel('ghlCar', GHL_SCREENS);
 };
-INIT['ghl-crm'] = () => mountCarousel('ghlCar', GHL_SCREENS);
 INIT.websites = el => {
  const F = ['All Projects','Home Services','Construction','Real Estate','Events','Retail and Business'];
  let f = 'All Projects';
@@ -1818,7 +1868,7 @@ INIT.websites = el => {
   $('#siteF').innerHTML = F.map((x,n) => `<button class="ft" type="button" style="--c:${['var(--pink)','var(--orange)','var(--yellow)','var(--purple)','var(--blue)','var(--green)','var(--sky)'][n]}" aria-pressed="${x === f}" data-f="${esc(x)}">${esc(x)} <span class="muted" style="font-size:12px">${SITES.filter(p => inF(p, x)).length}</span></button>`).join('');
   const list = SITES.filter(p => inF(p, f));
   $('#siteGrid').innerHTML = list.length ? list.map(p => `<button class="site" type="button" data-site="${p.id}" style="${cv(p.col)}" aria-label="${esc(p.name)}: details"><div class="media">${siteMedia(p, true)}</div><div class="sb"><h4>${esc(p.name)}</h4><small>${esc(p.industry)}</small><small class="loc">${ic('pin',12)}${esc(p.tag)}</small></div></button>`).join('')
-   : `<div class="empty"><b style="color:var(--ink)">CRM and automation builds live in their own tab.</b><br><a href="#ghl-crm">Open GHL and CRM</a></div>`;
+   : `<div class="empty"><b style="color:var(--ink)">CRM and automation builds live in their own tab.</b><br><a href="#real-estate">Open Real Estate &amp; GHL</a></div>`;
   initFrames($("#siteGrid")); requestAnimationFrame(scaleFrames);
  };
  $('#siteF', el).addEventListener('click', e => { const b = e.target.closest('.ft'); if (b) { f = b.dataset.f; draw(); } });
