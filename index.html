@@ -1227,7 +1227,7 @@ main.wrap{padding-bottom:72px}
 @media (max-width:1100px){.wsg{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.wsc-stage{padding:18px 24% 26px 14px}.wsc-body{grid-template-columns:1fr}.wsc-acts{grid-column:1;grid-row:auto;flex-direction:row}.wsc-acts .btn{flex:1}}
 /* ===== Creative, Ads and SEO ===== */
-.cs-jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.cs-jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}.cs-box .seo{margin-top:0}#seo,#support,#brands,#ads{scroll-margin-top:96px}
 .cs-jump button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--b);cursor:pointer;transition:all .2s}
 .cs-jump button:hover{background:var(--g1);color:#fff;border-color:transparent}
 .sup{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative;counter-reset:s}
@@ -1760,8 +1760,9 @@ const SEO = [
 ];
 V['creative-studio'] = () => `
  ${banner('pink','palette','Creative, Ads and SEO','')}
+ <nav class="cs-jump" aria-label="Sections">${[['seo','search','Search and SEO'],['support','flow','What I support'],['brands','image','Graphics'],['ads','chart','Ad campaigns']].map(([id,i,l]) => `<button type="button" onclick="document.getElementById('${id}').scrollIntoView({behavior:'smooth',block:'start'})">${ic(i,16,2)}${l}</button>`).join('')}</nav>
  <div class="block" id="seo">${head('Search and local SEO','','var(--sky)')}
-  <div class="seo">
+  <div class="card show cs-box"><div class="seo">
    <div class="seo-mock" aria-hidden="true">
     <div class="sm-q">${ic('search',16,2)}<span class="sm-t">roof repair near me</span></div>
     <div class="sm-map"><i class="p1"></i><i class="p2"></i><i class="p3"></i><span class="sm-pin">${ic('home',14,2.2)}</span></div>
@@ -1769,9 +1770,9 @@ V['creative-studio'] = () => `
     <div class="sm-org"><small>yourbusiness.com › services</small><b>Roof Repair and Inspections | Your Business</b><span></span><span></span></div>
    </div>
    <ul class="seo-list">${SEO.map(([n,d]) => `<li>${n === 'speed' ? `<span class="seo-g"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="v" cx="18" cy="18" r="15"/></svg>${ic('chart',14,2.2)}</span>` : logo(n,'',`#fff`,40)}<div><h3>${n === 'speed' ? 'On-page and speed' : n}</h3><p>${n === 'speed' ? d.split(': ')[1] : d}</p></div><span class="seo-ok">${ic('check',14,2.6)}</span></li>`).join('')}</ul>
-  </div>
+  </div></div>
  </div>
- <div class="block">${head('What I support','','var(--blue)')}
+ <div class="block" id="support">${head('What I support','','var(--blue)')}
   <ol class="sup">${SUP.map(([i,t,d,tools], n) => `<li style="--g:${XP_G[n]};--i:${n}"><span class="sup-ic">${ic(i,22,2)}</span><small>Step ${n+1}</small><h3>${t}</h3><p>${d}</p>${tools.length ? `<span class="sup-tl">${tools.map(x => logo(x,'GS','#0F9D58',22)).join('')}</span>` : ''}</li>`).join('')}</ol>
  </div>
  <div class="block" id="brands">${head('Graphics','','var(--pink)')}
