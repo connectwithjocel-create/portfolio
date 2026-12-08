@@ -1615,7 +1615,7 @@ V.about = () => `
 
 V['real-estate'] = () => `
  ${banner('purple','flow','Real Estate and GoHighLevel','Property operations and the CRM automations behind them.')}
- <div class="block">${head('How a lead moves','Every GoHighLevel piece I set up, connected into one workflow.')}
+ <div class="block">
   <div class="wf">
    <div class="wf-top"><span class="wf-ic0">${ic('flow',16,2)}</span><b>Workflow · New lead to booked call</b><span class="wf-pub"><i></i>Published</span></div>
    <ol class="wf-flow">${WF.map(([k,i,t,d], n) => `<li class="wf-n" data-k="${k}" style="--g:${XP_G[n % XP_G.length]};--i:${n}"><span class="wf-k">${k}</span><div class="wf-row"><span class="wf-ic">${ic(i,20,2)}</span><div><h3>${t}</h3><p>${d}</p></div></div></li>`).join('')}</ol>
