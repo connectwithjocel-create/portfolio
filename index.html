@@ -966,6 +966,19 @@ nav.tabs a{border-radius:8px}
 :root[data-mode=dark] .apanel h1 em{color:#F26A21}
 .expect.x3 div{--c:#F26A21!important}
 @media (max-width:700px){.about .arch{max-width:190px}}
+/* ===== Real Estate card: tools burst out of the ring (inspo 'Focus' card) ===== */
+.rburst{flex:1;position:relative;min-height:150px;display:grid;place-items:center;margin-top:6px}
+.rb-ring{position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 0 0 7px color-mix(in srgb,#F26A21 12%,transparent),0 14px 26px -16px rgba(32,40,45,.55);transition:transform .45s cubic-bezier(.2,1.4,.4,1)!important}
+.rb-ring>svg{color:#F26A21}
+.rb-tag{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);white-space:nowrap;height:24px;padding:0 10px;display:inline-flex;align-items:center;border-radius:99px;background:#20282D;color:#fff;font:600 11px var(--b);transition:opacity .2s!important}
+:root[data-mode=dark] .rb-tag{background:#F26A21;color:#20282D}
+.rb-tile{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:8px;box-shadow:0 6px 14px -6px rgba(32,40,45,.5);opacity:0;transform:scale(.2);transition:transform .2s,opacity .15s!important}
+.rb-tile .lg{width:30px!important;height:30px!important;border-radius:8px}
+.bcard:is(:hover,:focus-visible,.burst) .rb-ring{transform:scale(1.06) rotate(-6deg)}
+.bcard:is(:hover,:focus-visible,.burst) .rb-ring>svg{transform:rotate(6deg)}
+.bcard:is(:hover,:focus-visible,.burst) .rb-tag{opacity:0}
+.bcard:is(:hover,:focus-visible,.burst) .rb-tile{opacity:1;transform:translate(calc(var(--x) * 88px),calc(var(--y) * 60px)) rotate(6deg) scale(1);transition:transform .6s cubic-bezier(.12,.9,.22,1.12) calc(.08s + var(--i) * 25ms),opacity .1s linear calc(.08s + var(--i) * 25ms)!important}
+@media (max-width:640px){.bcard:is(:hover,:focus-visible,.burst) .rb-tile{transform:translate(calc(var(--x) * 120px),calc(var(--y) * 60px)) rotate(6deg) scale(1)}}
 </style>
 </head>
 <body>
@@ -1348,6 +1361,7 @@ const featuredSites = () => `<div class="fsites">${SITES.filter(s => s.featured)
  <div class="acts"><a class="btn sm b-blue" href="${esc(p.url)}" target="_blank" rel="noopener">View live site ${ic('ext',14)}</a><button class="btn sm b-line" type="button" data-site="${p.id}">Details</button></div></div></article>`).join('')}</div>`;
 
 const V = {};
+const RE_TOOLS = ['GoHighLevel','Zillow','Follow Up Boss','Airbnb','DoorLoop','Turno','Hemlane','Arctic Spas','HAR.com'];
 const bcard = (go, icon, title, desc, area, inner = '') => `<a class="bcard" href="#${go}" style="grid-area:${area}"><span class="bi">${ic(icon,18)}</span><h3>${title}</h3><p>${desc}</p>${inner}</a>`;
 V.dashboard = () => `
  <div class="dhead"><div><h1>Hi, I’m <em>Jocel.</em></h1><p class="lead">I run the backend for property businesses: organized leads, automated follow-up and websites that convert.</p></div><div class="dcta">${talkBtn()}</div></div>
@@ -1356,7 +1370,7 @@ V.dashboard = () => `
   ${bcard('ghl-crm','flow','GoHighLevel and CRM','Workflows, pipelines, chat bots and forms from my builds.','ghl', `<div class="bshots">${[0,17,27].map(i => `<img src="${GHL_SCREENS[i].img}" alt="" loading="lazy">`).join('')}</div>`)}
   ${bcard('websites','web','Websites','10 live sites, each with its own brand.','web', `<div class="bstack">${['alderpeak','lumeridge','liftforge'].map(id => `<img src="${BIMG(id,'banner',1)}" alt="" loading="lazy">`).join('')}</div>`)}
   ${bcard('about','user','About me','Real Estate VA and GoHighLevel Specialist. 6+ years.','me', `<img class="bme" src="assets/jocel-cutout.png" alt="" loading="lazy">`)}
-  ${bcard('real-estate','home','Real Estate','Leasing, listings, maintenance and rentals.','re', `<ul class="blist">${['Leasing and showings','Listings and transactions','Work orders and vendors'].map(x => `<li>${ic('check',13,2.6)}${x}</li>`).join('')}</ul>`)}
+  ${bcard('real-estate','home','Real Estate','Leasing, listings, maintenance and rentals.','re', `<div class="rburst" aria-hidden="true"><span class="rb-ring">${ic('home',26)}${RE_TOOLS.map((n, i, a) => { const t = TOOLS.flatMap(g => g[2]).find(x => x[0] === n), r = i / a.length * 2 * Math.PI; return `<span class="rb-tile" style="--x:${Math.sin(r).toFixed(3)};--y:${(-Math.cos(r)).toFixed(3)};--i:${i}" title="${esc(n)}">${logo(t[0], t[1], t[2], 30)}</span>`; }).join('')}</span><span class="rb-tag">Real Estate VA</span></div>`)}
   ${bcard('creative-studio','palette','Creative Studio','Flyers, posts and banners.','cr', `<div class="bfan">${['sonoran','velora','alderpeak'].map(id => `<img src="${BIMG(id,'flyer')}" alt="" loading="lazy">`).join('')}</div>`)}
   ${bcard('ads','mega','Ads and SEO','Campaign support and local search.','ads', `<img class="bshot1" src="assets/ads/ads-google-overview.jpg" alt="" loading="lazy">`)}
   ${bcard('partnership','dollar','Rates','Part-time, full-time or fixed projects.','rate', `<div class="brate"><b>$8–15</b><span>per hour</span></div>`)}
@@ -1630,6 +1644,8 @@ let selectAbout = () => {};
 const INIT = {};
 INIT.dashboard = el => {
  mountCarousel('dashCar', GHL_SCREENS.slice(0,4));
+ const rb = $('.rburst', el)?.closest('.bcard');
+ if (rb && matchMedia('(hover: none)').matches) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { rb.classList.add('burst'); o.disconnect(); } }), {threshold:.6}).observe(rb);
 };
 INIT.about = el => {
  const tabs = $$('.sg', el);
