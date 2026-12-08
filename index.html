@@ -1232,7 +1232,16 @@ main.wrap{padding-bottom:72px}
 .cs-jump button:hover{background:var(--g1);color:#fff;border-color:transparent}
 .sup{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative;counter-reset:s}
 .sup::before{content:"";position:absolute;z-index:0;left:46px;right:calc((100% - 64px)/5 - 46px);top:33px;height:3px;border-radius:3px;background:linear-gradient(90deg,#F472B6,#8B5CF6,#3B82F6,#F97316,#14B8A6);opacity:.6}
-.sup::after{content:"";position:absolute;z-index:2;top:28px;left:40px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #C026D3,0 0 16px 4px rgba(192,38,211,.5);animation:sup-run 6s linear infinite!important}
+.sup::after{content:"";position:absolute;z-index:0;top:28px;left:40px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #C026D3,0 0 16px 4px rgba(192,38,211,.5);animation:sup-run 6s linear infinite!important}
+/* experience: 4-step version of the step strip */
+.sup4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sup4::before{right:calc((100% - 48px)/4 - 46px)}
+.sup4::after{animation-name:sup-run4!important}
+@keyframes sup-run4{from{left:40px}to{left:calc(100% - (100% - 48px)/4 + 40px)}}
+.xrows.show{padding:0}
+.xrow::before{background:var(--g)!important}
+.xl .xi{background:var(--g)!important;color:#fff!important;border-radius:12px;box-shadow:0 10px 18px -10px rgba(110,60,190,.7)}
+.chip .cl img{width:14px;height:14px;object-fit:contain;border-radius:3px}
 @keyframes sup-run{from{left:40px}to{left:calc(100% - (100% - 64px)/5 + 40px)}}
 .sup li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:22px 18px 20px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:74px;box-shadow:0 18px 36px -30px rgba(110,60,190,.55);transition:transform .25s,box-shadow .25s}
 .sup li:hover{transform:translateY(-4px);box-shadow:0 26px 44px -26px rgba(110,60,190,.6)}
@@ -1276,7 +1285,7 @@ main.wrap{padding-bottom:72px}
 .seo-g circle{fill:none;stroke:var(--soft);stroke-width:3.5}
 .seo-g .v{stroke:url(#none);stroke:#C026D3;stroke-linecap:round;stroke-dasharray:94.2;stroke-dashoffset:94.2;animation:seo-fill 3s ease-out infinite alternate!important}
 @keyframes seo-fill{to{stroke-dashoffset:8}}
-@media (max-width:1250px){.sup{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}.sup::before,.sup::after{display:none}}
+@media (max-width:1250px){.sup{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}.sup4{grid-template-columns:repeat(2,minmax(0,1fr))}.sup::before,.sup::after{display:none}}
 @media (max-width:980px){.seo{grid-template-columns:1fr}}
 @media (max-width:640px){.sup{grid-template-columns:1fr}.sup li{margin-top:0;padding-top:18px}.sup-ic{position:static;margin-bottom:12px}.seo-list li{grid-template-columns:auto minmax(0,1fr)}.seo-ok{display:none}}
 </style>
@@ -1432,6 +1441,7 @@ const LOGOS = {"HubSpot":["FF7A59","M18.164 7.93V5.084a2.198 2.198 0 001.267-1.9
 const TOOL_IMG = new Set(["GoHighLevel", "Follow Up Boss", "Podio", "DoorLoop", "Hemlane", "HAR.com", "Turno", "Arctic Spas", "Kajabi", "VS Code", "Bing Webmaster Tools", "Google Business Profile", "Bing Places", "Klaviyo", "Monday.com", "Microsoft 365", "Microsoft Teams", "Canva", "CapCut", "Midjourney", "v0"]);
 const logo = (n, txt, bg, size) => TOOL_IMG.has(n) ? `<span class="lg lgs lgi"${size ? ` style="width:${size}px;height:${size}px"` : ''} aria-hidden="true"><img src="assets/tools/${n.toLowerCase().replace(/[^a-z0-9]/g, '')}.png" alt=""></span>` : LOGOS[n] ? `<span class="lg lgs"${size ? ` style="width:${size}px;height:${size}px"` : ''} aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#${LOGOS[n][0]}" d="${LOGOS[n][1]}"/></svg></span>` : `<span class="lg" style="background:${bg}${size ? `;width:${size}px;height:${size}px;font-size:${Math.round(size/3.4)}px` : ''}" aria-hidden="true">${esc(txt)}</span>`;
 const TOOLC = {GoHighLevel:'#F5B800',HubSpot:'#FF7A59',Zillow:'#006AFF','Follow Up Boss':'#3BA8F5',Podio:'#2C8ADB','HAR.com':'#E8358F',Hemlane:'#F59E2B',DoorLoop:'#00B26B',Airbnb:'#FF5A5F',Turno:'#A07CE6','Arctic Spas':'#2BB3E8',Slack:'#4A154B',Canva:'#00B5C8',Photoshop:'#001E36',Illustrator:'#330000',CapCut:'#222',Klaviyo:'#E3B100','Google Ads':'#4285F4','Meta Ads':'#0866FF',WordPress:'#21759B',Kajabi:'#F57C2B','Google Workspace':'#1A9F5B',Trello:'#0079BF','Monday.com':'#FF3D57','Premiere Pro':'#00005B',Facebook:'#1877F2',Instagram:'#D62976'};
+const xchip = n => TOOL_IMG.has(n) ? `<span class="chip"><span class="cl" aria-hidden="true"><img src="assets/tools/${n.toLowerCase().replace(/[^a-z0-9]/g, '')}.png" alt=""></span>${esc(n)}</span>` : chip(n);
 const chip = n => `<span class="chip">${LOGOS[n] ? `<span class="cl" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#${LOGOS[n][0]}" d="${LOGOS[n][1]}"/></svg></span>` : `<i style="background:${TOOLC[n] || '#7A8094'}">${esc(n.replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</i>`}${esc(n)}</span>`;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
 
@@ -1601,10 +1611,10 @@ const WF = [
 const EXPECT = [['Clear communication','Regular updates, so you always know where things stand.','blue'],['Organized workflows','Tasks, files and follow-ups kept in order.','green'],['Dependable follow-through','What we agree on gets done.','orange'],['Attention to detail','Careful with records, messages and data.','pink'],['Adaptability','Quick to learn your tools and your way of working.','purple'],['Practical problem-solving','I look for the fix, not just the flag.','sky']];
 
 const XP = [
- {c:'blue', i:'home', cat:'Real estate', t:'Real Estate Operations', d:'Day-to-day support for property management and leasing teams.', items:[['cal','Handled tenant inquiries through showings, applications and move-in'],['cal','Posted and updated listings, coordinated showings and followed up on documents and transactions'],['thermo','Supported long-term, short-term and Airbnb rentals, including cleaning turnovers and hot tub monitoring'],['wrench','Coordinated work orders and vendor follow-up']], tools:['DoorLoop','Hemlane','Follow Up Boss','Airbnb','Turno']},
- {c:'purple', i:'flow', cat:'CRM and websites', t:'CRM and websites', d:'GoHighLevel and WordPress for real estate and service businesses.', items:[['layers','Set up subaccounts, pipelines, forms and surveys, workflows and nurture sequences'],['grid','Tagged and tracked leads and kept the CRM organized by stage'],['web','Built and maintained GoHighLevel and WordPress websites for real estate and service businesses']], tools:['GoHighLevel','WordPress','Kajabi']},
- {c:'pink', i:'palette', cat:'Marketing', t:'Marketing', d:'Content and lead generation for real estate and service brands.', items:[['cal','Planned, designed and scheduled social media content, including graphics and short videos'],['mail','Supported email marketing and lead generation']], tools:['Canva','CapCut','Klaviyo']},
- {c:'green', i:'clip', cat:'Admin', t:'Admin', d:'Keeping a busy business owner’s calendar, inbox and records on track.', items:[['inbox','Managed inboxes and calendars and set up appointments'],['clip','Organized meetings, took minutes and kept documents and trackers up to date']], tools:['Google Workspace','Slack','Microsoft Teams','Monday.com']}
+ {c:'blue', i:'home', cat:'Real estate', t:'Real Estate Operations', d:'Property management and leasing support.', items:[['cal','Tenant inquiries, showings, applications and move-in'],['cal','Listings, showings and document follow-up'],['thermo','Long-term, short-term and Airbnb rentals: turnovers and hot tub monitoring'],['wrench','Work orders and vendor follow-up']], tools:['DoorLoop','Hemlane','Follow Up Boss','Airbnb','Turno']},
+ {c:'purple', i:'flow', cat:'CRM and websites', t:'CRM and websites', d:'GoHighLevel and WordPress builds.', items:[['layers','Subaccounts, pipelines, forms, workflows and nurture sequences'],['grid','Lead tagging and stage tracking'],['web','GoHighLevel and WordPress websites']], tools:['GoHighLevel','WordPress','Kajabi']},
+ {c:'pink', i:'palette', cat:'Marketing', t:'Marketing', d:'Content and lead generation.', items:[['cal','Social media content, graphics and short videos'],['mail','Email marketing and lead generation']], tools:['Canva','CapCut','Klaviyo']},
+ {c:'green', i:'clip', cat:'Admin', t:'Admin', d:'Calendar, inbox and records.', items:[['inbox','Inboxes, calendars and appointments'],['clip','Meetings, minutes, documents and trackers']], tools:['Google Workspace','Slack','Microsoft Teams','Monday.com']}
 ];
 
 const TOOLS = [
@@ -1788,17 +1798,17 @@ V['creative-studio'] = () => `
 ], {label:'Ad samples'})}</div></div>`;
 
 V.experience = () => `
- ${banner('green','brief','Experience','6+ years supporting real estate teams, agencies and business owners.')}
- <div class="block" style="margin-top:28px">
-  <ol class="path">${[
-   ['award','yellow','Education','BS Mining Engineering','Caraga State University'],
-   ['clip','green','Where I started','Admin and executive support','Inboxes, calendars, documents and operations coordination'],
-   ['home','blue','Then','Real estate operations','Leasing, listings, maintenance and short-term rentals'],
-   ['flow','purple','Today','CRM, websites and marketing','GoHighLevel, WordPress and custom-coded websites, social content']
-  ].map(([i,c,k,t,d]) => `<li style="${cv(c)}"><span class="pd">${ic(i,18)}</span><small>${k}</small><b>${t}</b><span>${d}</span></li>`).join('')}</ol></div>
+ ${banner('green','brief','Experience','')}
+ <div class="block" style="margin-top:8px">
+  <ol class="sup sup4">${[
+   ['award','Education','BS Mining Engineering','Caraga State University'],
+   ['clip','Where I started','Admin and executive support','Inboxes, calendars and documents'],
+   ['home','Then','Real estate operations','Leasing, listings, maintenance and rentals'],
+   ['flow','Today','CRM, websites and marketing','GoHighLevel, WordPress and content']
+  ].map(([i,k,t,d], n) => `<li style="--g:${XP_G[n]};--i:${n}"><span class="sup-ic">${ic(i,22,2)}</span><small>${k}</small><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div>
  <div class="block">${head('Highlights','','var(--blue)')}
-  <div class="card xrows">${XP.map(x => `<div class="xrow" style="${cv(x.c)}">
-   <div class="xl"><span class="xi">${ic(x.i,18)}</span><div><h3>${x.t}</h3><p>${x.d}</p></div><div class="chips">${x.tools.map(chip).join('')}</div></div>
+  <div class="card show xrows">${XP.map((x, n) => `<div class="xrow" style="${cv(x.c)};--g:${XP_G[n]}">
+   <div class="xl"><span class="xi">${ic(x.i,20,2)}</span><div><h3>${x.t}</h3><p>${x.d}</p></div><div class="chips">${x.tools.map(xchip).join('')}</div></div>
    <ul class="xr">${x.items.map(([, t]) => `<li>${ic('check',15,2.4)}<span>${t}</span></li>`).join('')}</ul></div>`).join('')}</div></div>`;
 
 V.toolkit = () => `
