@@ -835,6 +835,38 @@ nav.tabs a[aria-current=page] svg{opacity:1;color:#F26A21}
  footer.site{margin-top:40px}
 }
 :root[data-mode=dark] .board .st{color:#20282D!important}
+/* ===== polish pass: readable orange text, calmer decoration ===== */
+:root{--accent-ink:#9E3F0A}
+:root[data-mode=dark]{--accent-ink:#FF8A4C}
+.hero h1 em{color:#D9581A}
+:root[data-mode=dark] .hero h1 em{color:#F26A21}
+.plan .plbl,.ql .qlab,.money span,.hint span[style],.capw .kick,.pm .ph i,.fsite .pricetag{color:var(--accent-ink)!important}
+.capw .kick{background:var(--t-orange)}
+.hero .tags .pill{color:#20282D!important}
+.carousel>.filters .ft small,.filters .ft small{opacity:1}
+/* dark mode: cool accents turn orange there, so white-on-accent text flips to ink */
+:root[data-mode=dark] [style*="--on:#fff"]{--on:#20282D!important}
+/* decorative icons removed */
+h2::before{display:none}
+h2{gap:0}
+.ptitle .hs,.ctab .csky,.fsky{display:none}
+.ptitle{padding-top:6px}
+.chip i{display:none}
+/* tools marquee: one row, right to left, pauses on hover/focus */
+.marquee{overflow:hidden;margin-top:16px;padding:4px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.mq-track{display:flex;gap:12px;width:max-content;animation:mq 70s linear infinite}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+.mq-item{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;background:var(--card);border:1px solid var(--line);border-radius:999px;white-space:nowrap;font:600 14.5px var(--b);color:var(--ink);box-shadow:0 6px 18px -12px rgba(32,40,45,.35)}
+.mq-item .lg{border-radius:50%}
+@keyframes mq{to{transform:translateX(calc(-50% - 6px))}}
+.mq-more{margin:12px 0 0;font:600 13.5px var(--b)}
+.mq-more a{display:inline-flex;align-items:center;gap:6px;color:var(--accent-ink);text-decoration:none}
+.mq-more a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto;-webkit-mask:none;mask:none}}
+.ft small{color:inherit}
+.ft .muted{color:inherit;opacity:.85}
+:root[data-mode=dark] .pm .ph i{color:#9E3F0A!important}
+@media (max-width:760px){.hero .arch.hp{max-width:230px;margin-top:4px}}
 </style>
 </head>
 <body>
@@ -1163,6 +1195,7 @@ const TOOLS = [
  ['Creative and content','pink',[['Canva','CV','#00B5C8','h','Social graphics, flyers and ad creatives.'],['Photoshop','Ps','#001E36','w','Image editing.'],['Illustrator','Ai','#330000','w','Vector graphics and print pieces.'],['Figma','FG','#A259FF','w','Layouts and design mockups.'],['Premiere Pro','Pr','#00005B','w','Video editing.'],['CapCut','CC','#222','h','Short video edits for reels.']]],
  ['AI tools','green',[['Claude','CL','#C96442','h','Writing, analysis and research.'],['Claude Code','CCo','#8A4B32','h','AI coding help for websites in VS Code.'],['ChatGPT','GPT','#10A37F','h','Drafting, research and brainstorming.'],['Gemini','GE','#4F7DF3','w','AI assistant.'],['Perplexity','PX','#1F9AA8','w','AI research with sources.'],['Midjourney','MJ','#111','w','AI image concepts.'],['v0','v0','#111','w','AI UI prototyping.'],['ElevenLabs','11','#111','w','AI voiceovers.']]]
 ];
+const HANDS = TOOLS.flatMap(g => g[2]).filter(t => t[3] === 'h');
 const LV = {h:['Hands-on experience','var(--orange)','Hands-on'], w:['Working knowledge','var(--t-orange)','Working knowledge'], l:['Currently learning','var(--soft)','Learning']};
 
 const FORMATS = [
@@ -1225,6 +1258,7 @@ V.dashboard = () => `
   </div>
   <div class="arch hp"><img class="cut" src="assets/jocel-cutout.png" alt="Portrait of Jocel Jualo" width="395" height="597"></div>
  </div>
+ <div class="block">${head('Tools I use hands-on', '', 'var(--orange)')}<div class="marquee" role="region" aria-label="Tools I use hands-on" tabindex="0"><div class="mq-track">${[...HANDS, ...HANDS].map((t, n) => `<span class="mq-item"${n >= HANDS.length ? ' aria-hidden="true"' : ''}>${logo(t[0], t[1], t[2], 30)}${esc(t[0])}</span>`).join('')}</div></div><p class="mq-more"><a href="#toolkit">See all ${TOOLS.reduce((n, g) => n + g[2].length, 0)} tools ${ic('arrow',14)}</a></p></div>
  <div class="block">${head('Featured websites', '', 'var(--orange)')}${featuredSites()}
   <p style="margin-top:14px"><a class="btn b-line" href="#websites">See all 10 websites ${ic('arrow',16)}</a></p></div>
  <div class="block">${head('GoHighLevel builds', '', 'var(--pink)')}${carousel('dashCar', GHL_SCREENS.slice(0,4), {chips:false})}</div>
