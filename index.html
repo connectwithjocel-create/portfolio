@@ -1997,14 +1997,13 @@ INIT.websites = el => {
  // touch screens can't hover: auto-scroll previews while they're on screen
  if (matchMedia('(hover: none)').matches) { const o = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('auto', e.isIntersecting)), {threshold:.5}); $$('.wsc', el).forEach(c => o.observe(c)); }
 };
-const PICKS = {flyer:[['alderpeak'],['liftforge'],['lumeridge'],['sonoran'],['velora']], post:[['sonoran',1],['velora',1],['alderpeak',2],['lumeridge',1],['aervanta',1]], banner:[['alderpeak',1],['lumeridge',1],['velora',1]]};
 INIT['creative-studio'] = el => {
  let gt = 'flyer';
  const TL = {flyer:'Flyer', post:'Social media post', banner:'Web banner'};
  const drawG = () => {
-  const list = PICKS[gt].map(([id, n]) => { const b = BRANDS.find(x => x[0] === id); return {src:BIMG(id, gt, n), cap:b[1] + ' · ' + TL[gt]}; });
+  const list = BRANDS.flatMap(b => gt === 'flyer' ? [{src:BIMG(b[0],'flyer'), cap:b[1] + ' · ' + TL[gt]}] : b[4].map((h, i) => ({src:BIMG(b[0], gt, i + 1), cap:b[1] + ' · ' + TL[gt]})));
   GLIST = list;
-  $('#gal').innerHTML = `<div class="gg g-${gt}">${list.map((x, i) => `<button class="gi" type="button" data-gl="${i}"><img src="${x.src}" alt="${esc(x.cap)}" loading="lazy"><span class="gcap">${esc(x.cap.split(' · ')[0])}</span></button>`).join('')}</div>`;
+  $('#gal').innerHTML = `<div class="gal-top"><p class="muted" style="margin:0;font-size:13.5px"><b style="color:var(--ink)">${list.length} ${TL[gt].toLowerCase()}s</b> across 10 brands. Click any graphic to view it larger.</p></div><div class="gg g-${gt}">${list.map((x, i) => `<button class="gi" type="button" data-gl="${i}"><img src="${x.src}" alt="${esc(x.cap)}" loading="lazy"><span class="gcap">${esc(x.cap.split(' · ')[0])}</span></button>`).join('')}</div>`;
   $$('#gType .sg').forEach(x => x.setAttribute('aria-selected', x.dataset.t === gt));
  };
  $('#gType', el).addEventListener('click', e => { const t = e.target.closest('.sg'); if (t) { gt = t.dataset.t; drawG(); } });
