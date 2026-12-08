@@ -1169,6 +1169,32 @@ main.wrap{padding-bottom:72px}
 .dx .dcta .b-line svg{color:#C026D3}
 .dx .dcta .b-line:hover{border-color:#C026D3}
 .ptitle h1 em{font-style:normal;background:var(--g1);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ===== Tenant journey: animated progress ===== */
+#v-real-estate .fn{isolation:isolate;transition:none;animation:var(--tj) 10s ease-in-out infinite!important}
+#v-real-estate .fn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,var(--g2));opacity:0;animation:var(--tjb) 10s ease-in-out infinite!important}
+#v-real-estate .fn b,#v-real-estate .fn span{color:inherit}
+#v-real-estate .fn span{opacity:.85}
+.tj-track{position:relative;height:6px;margin:16px 14px 0;border-radius:99px;background:color-mix(in srgb,#A855F7 12%,var(--card))}
+.tj-track i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,#EC4899,#8B5CF6,#3B82F6,#F97316,#14B8A6);animation:tj-fill 10s ease-in-out infinite!important}
+.tj-track span{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:#C026D3;box-shadow:0 0 0 3px #C026D3,0 8px 18px -8px rgba(120,40,160,.7);animation:tj-move 10s ease-in-out infinite!important}
+@keyframes tj-fill{0%{width:0;opacity:1}90%{width:100%;opacity:1}97%{width:100%;opacity:0}100%{width:0;opacity:0}}
+@keyframes tj-move{0%{left:0;opacity:1}90%{left:100%;opacity:1}97%{left:100%;opacity:0}100%{left:0;opacity:0}}
+@media (max-width:700px){.tj-track{display:none}}
+#v-real-estate .fn:nth-child(1){--g2:#F472B6,#EC4899;--tj:tj0;--tjb:tjb0}
+@keyframes tj0{0%,0%{color:var(--ink);transform:none}3%{color:#fff;transform:translateY(-4px)}8%,90%{color:#fff;transform:none}96%,100%{color:var(--ink);transform:none}}
+@keyframes tjb0{0%,0%{opacity:0}3%,90%{opacity:1}96%,100%{opacity:0}}
+#v-real-estate .fn:nth-child(2){--g2:#C084FC,#8B5CF6;--tj:tj1;--tjb:tjb1}
+@keyframes tj1{0%,18%{color:var(--ink);transform:none}21%{color:#fff;transform:translateY(-4px)}26%,90%{color:#fff;transform:none}96%,100%{color:var(--ink);transform:none}}
+@keyframes tjb1{0%,18%{opacity:0}21%,90%{opacity:1}96%,100%{opacity:0}}
+#v-real-estate .fn:nth-child(3){--g2:#60A5FA,#3B82F6;--tj:tj2;--tjb:tjb2}
+@keyframes tj2{0%,36%{color:var(--ink);transform:none}39%{color:#fff;transform:translateY(-4px)}44%,90%{color:#fff;transform:none}96%,100%{color:var(--ink);transform:none}}
+@keyframes tjb2{0%,36%{opacity:0}39%,90%{opacity:1}96%,100%{opacity:0}}
+#v-real-estate .fn:nth-child(4){--g2:#FDBA74,#F97316;--tj:tj3;--tjb:tjb3}
+@keyframes tj3{0%,54%{color:var(--ink);transform:none}57%{color:#fff;transform:translateY(-4px)}62%,90%{color:#fff;transform:none}96%,100%{color:var(--ink);transform:none}}
+@keyframes tjb3{0%,54%{opacity:0}57%,90%{opacity:1}96%,100%{opacity:0}}
+#v-real-estate .fn:nth-child(5){--g2:#5EEAD4,#14B8A6;--tj:tj4;--tjb:tjb4}
+@keyframes tj4{0%,72%{color:var(--ink);transform:none}75%{color:#fff;transform:translateY(-4px)}80%,90%{color:#fff;transform:none}96%,100%{color:var(--ink);transform:none}}
+@keyframes tjb4{0%,72%{opacity:0}75%,90%{opacity:1}96%,100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -1624,6 +1650,7 @@ V['real-estate'] = () => `
  </div>
  <div class="block">${head('Tenant journey')}
  <div class="funnel">${[['Inquiry','First questions answered','pink'],['Showing','Showing scheduled','yellow'],['Application','Requirements followed up','green'],['Documents','Documents collected','purple'],['Move-in','A smooth transition','sky']].map(([t,d,c],n) => `<div class="fn" style="${cv(c)}"><i>${n+1}</i><b>${t}</b><span>${d}</span></div>`).join('')}</div>
+ <div class="tj-track" aria-hidden="true"><i></i><span>${ic('home',14,2.2)}</span></div>
  </div>
  <div class="block">${head("My board")}
   <div class="seg" id="boardTabs" role="tablist" aria-label="Board groups" style="margin-top:14px">${Object.keys(BOARD).map((k,n) => `<button class="sg" type="button" role="tab" aria-selected="${n===0}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
