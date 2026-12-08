@@ -1090,6 +1090,20 @@ header .me img{box-shadow:0 0 0 2px var(--card),0 0 0 4px #C026D3}
 .bposts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:14px}
 .bposts img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 20px -12px rgba(30,27,58,.45);transition:transform .25s}
 .bcard:hover .bposts img:nth-child(2){transform:translateY(-6px)}
+/* ===== intro video pop-up ===== */
+html.intro-on{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:clamp(12px,3vw,40px);background:rgba(22,19,43,.82);backdrop-filter:blur(10px);animation:intro-in .35s ease both!important}
+.intro.out{animation:intro-out .45s ease both!important}
+@keyframes intro-in{from{opacity:0}to{opacity:1}}
+@keyframes intro-out{to{opacity:0;visibility:hidden}}
+.intro-box{position:relative;width:min(1100px,100%);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);animation:intro-pop .5s cubic-bezier(.2,1.2,.4,1) both!important}
+@keyframes intro-pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.intro video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 140px);background:#000}
+.intro-bar{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px;background:#16132B}
+.intro-snd{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:600 14px var(--b);cursor:pointer;animation:intro-pulse 1.6s ease-in-out infinite!important}
+.intro-snd[hidden]{display:none}
+@keyframes intro-pulse{50%{box-shadow:0 0 0 8px rgba(192,38,211,.25)}}
+.intro-go{margin-left:auto}
 </style>
 </head>
 <body>
@@ -1483,7 +1497,7 @@ V.dashboard = () => {
  const cone = tg.map(([, n], k) => { const a = acc; acc += n / tsum * 100; return `${GC[k]} ${a.toFixed(2)}% ${acc.toFixed(2)}%`; }).join(',');
  const hd = (t, go, lab) => `<header class="dx-h"><h2>${t}</h2>${go ? `<a class="dx-go" href="#${go}" aria-label="${lab}">${ic('arrow',16,2)}</a>` : ''}</header>`;
  return `<div class="dx">
- <div class="dhead"><div><small class="dx-eye">Real Estate VA · GoHighLevel Specialist</small><h1>Hi, I’m <em>Jocel.</em></h1><p class="lead">I run the backend for property businesses: organized leads, automated follow-up and websites that convert.</p></div><div class="dcta">${talkBtn()}</div></div>
+ <div class="dhead"><div><small class="dx-eye">Real Estate VA · GoHighLevel Specialist</small><h1>Hi, I’m <em>Jocel.</em></h1><p class="lead">I run the backend for property businesses: organized leads, automated follow-up and websites that convert.</p></div><div class="dcta"><button class="btn b-line" type="button" onclick="openIntro()">${ic('play',16,2)}<span>Watch intro</span></button>${talkBtn()}</div></div>
  <div class="toolbar"><div class="tb-lab"><small>My stack</small><b>Tools I work with</b></div><div class="marquee" role="region" aria-label="Tools I work with (scrolling; focus to pause)" tabindex="0"><div class="mq-track">${[...HANDS, ...HANDS].map((t, n) => `<span class="mq-item"${n >= HANDS.length ? ' aria-hidden="true"' : ''}>${LOGOS[t[0]] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#${LOGOS[t[0]][0]}" d="${LOGOS[t[0]][1]}"/></svg>` : logo(t[0], t[1], t[2], 22)}${esc(t[0])}</span>`).join('')}</div></div></div>
  <div class="dx-grid">
   <section class="dx-card dx-ghl">${hd('GoHighLevel builds','ghl-crm','Open GHL and CRM')}
@@ -1926,6 +1940,30 @@ INIT.partnership = el => {
 };
 
 show(location.hash);
+// ===== intro video pop-up =====
+const SPK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+function openIntro(auto) {
+ if (document.querySelector('.intro')) return;
+ const back = document.activeElement;
+ const o = document.createElement('div');
+ o.className = 'intro'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Intro video from Jocel');
+ o.innerHTML = `<div class="intro-box"><video src="assets/intro/jocel-intro.mp4" poster="assets/intro/jocel-intro-poster.jpg" playsinline preload="auto"></video>
+  <div class="intro-bar"><button class="intro-snd" type="button" hidden>${SPK}<span>Tap for sound</span></button><button class="intro-go btn b-dark" type="button"><span>Enter site</span>${ic('arrow',16,2)}</button></div></div>`;
+ document.body.append(o); document.documentElement.classList.add('intro-on');
+ const v = o.querySelector('video'), snd = o.querySelector('.intro-snd');
+ const close = () => { if (!o.isConnected) return; v.pause(); o.classList.add('out'); document.documentElement.classList.remove('intro-on'); removeEventListener('keydown', key); setTimeout(() => o.remove(), 450); back?.focus?.(); };
+ const key = e => { if (e.key === 'Escape') close(); };
+ addEventListener('keydown', key);
+ o.querySelector('.intro-go').onclick = close;
+ o.addEventListener('click', e => { if (e.target === o) close(); });
+ v.onended = close;
+ snd.onclick = () => { v.muted = false; v.currentTime = 0; v.play(); snd.hidden = true; };
+ // browsers block autoplay with sound until the visitor interacts: try sound, fall back to muted + "Tap for sound"
+ v.play().catch(() => { v.muted = true; snd.hidden = false; v.play().catch(() => { v.controls = true; }); });
+ if (!auto) v.controls = true;
+ o.querySelector('.intro-go').focus();
+}
+try { if (!sessionStorage.getItem('jj-intro')) { sessionStorage.setItem('jj-intro', '1'); openIntro(true); } } catch (e) {}
 }
 </script>
 <script>
