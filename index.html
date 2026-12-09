@@ -1309,6 +1309,42 @@ main.wrap{padding-bottom:72px}
 @keyframes rb-pulse{0%,100%{box-shadow:inset 0 0 0 1px var(--line),0 0 0 7px rgba(168,85,247,.14)}50%{box-shadow:inset 0 0 0 1px var(--line),0 0 0 14px rgba(168,85,247,.06)}}
 @media (max-width:1180px){.dx .dx-grid>.bcard[href="#creative-studio"]{grid-column:1/-1!important}}
 @media (max-width:560px){.bmix{grid-template-columns:1fr}.bmix-ad{height:auto;aspect-ratio:16/10}}
+/* dashboard: About in hero, wide Rates card */
+.dx .dhead{align-items:center}
+.dx .dhead>div:first-child{flex:1;min-width:0}
+.dx .dcta{margin-top:24px}
+.dme-link{display:inline-flex;align-items:center;gap:6px;margin-left:6px;font:600 14.5px var(--b);color:#A21CAF;text-decoration:none}
+.dme-link:hover{text-decoration:underline}
+:root[data-mode=dark] .dme-link{color:#F0ABFC}
+.dme{position:relative;flex:none;width:340px;height:300px;display:flex;align-items:flex-end;justify-content:center;text-decoration:none}
+.dme-glow{position:absolute;left:50%;bottom:0;width:270px;height:270px;translate:-50% 0;border-radius:50%;background:var(--g1);box-shadow:0 30px 60px -24px rgba(192,38,211,.6)}
+.dme img{position:relative;height:320px;width:auto;margin-bottom:-14px;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.dme-b{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;background:var(--card);color:var(--ink);font:600 12.5px var(--b);white-space:nowrap;box-shadow:0 12px 26px -12px rgba(60,30,110,.45),0 0 0 1px var(--line);animation:dme-f 4s ease-in-out infinite!important}
+.dme-b svg{color:#C026D3}
+.dme-b .lg{width:18px!important;height:18px!important;border-radius:5px}
+.dme-b.b1{left:-18px;top:46px}
+.dme-b.b2{right:-26px;top:118px;animation-delay:-1.3s!important}
+.dme-b.b3{left:-6px;bottom:34px;animation-delay:-2.6s!important}
+@keyframes dme-f{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.dx-rate{grid-column:span 6!important;background:var(--g1)!important;border-color:transparent!important;color:#fff;display:flex;flex-direction:column}
+.dx-rate .bi{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.2);color:#fff}
+.dx-rate h2{margin:14px 0 4px;font:700 22px var(--b);color:#fff}
+.dx-rate>p{margin:0;color:rgba(255,255,255,.85);font-size:14.5px}
+.dr-price{display:flex;align-items:baseline;gap:8px;margin:18px 0 16px}
+.dr-price b{font:800 52px/1 var(--b);letter-spacing:-.03em;color:#fff}
+.dr-price span{color:rgba(255,255,255,.85);font-size:14px}
+.dr-plans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dr-plans li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.dr-plans svg{margin-bottom:6px}
+.dr-plans b{font:600 14.5px var(--b)}
+.dr-plans small{font-size:12.5px;color:rgba(255,255,255,.8)}
+.dr-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:20px}
+.dr-acts .btn{min-height:44px;padding:0 20px;border-radius:99px}
+.dx .dr-see{background:#fff;color:#86198F;border:0}
+.dx .dr-acts .b-green{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.5)!important;box-shadow:none!important}
+@media (max-width:1180px){.dx .dx-grid>.dx-rate{grid-column:1/-1!important}}
+@media (max-width:900px){.dx .dhead{flex-direction:column;align-items:stretch}.dme{margin:10px auto 0;width:300px;height:270px}.dme-glow{width:230px;height:230px}.dme img{height:280px}.dme-b.b2{right:-10px}}
+@media (max-width:560px){.dr-plans{grid-template-columns:1fr}.dme-b{font-size:11.5px;padding:7px 11px}.dme-b.b1{left:0}.dme-b.b3{left:4px}}
 </style>
 </head>
 <body>
@@ -1713,7 +1749,8 @@ V.dashboard = () => {
  const cone = tg.map(([, n], k) => { const a = acc; acc += n / tsum * 100; return `${GC[k]} ${a.toFixed(2)}% ${acc.toFixed(2)}%`; }).join(',');
  const hd = (t, go, lab) => `<header class="dx-h"><h2>${t}</h2>${go ? `<a class="dx-go" href="#${go}" aria-label="${lab}">${ic('arrow',16,2)}</a>` : ''}</header>`;
  return `<div class="dx">
- <div class="dhead"><div><small class="dx-eye">Real Estate VA · GoHighLevel Specialist</small><h1>Hi, I’m <em>Jocel.</em></h1><p class="lead">I run the backend for property businesses: organized leads, automated follow-up and websites that convert.</p></div><div class="dcta"><button class="btn b-line" type="button" onclick="openIntro()">${ic('play',16,2)}<span>Watch intro</span></button>${talkBtn()}</div></div>
+ <div class="dhead"><div><small class="dx-eye">Real Estate VA · GoHighLevel Specialist</small><h1>Hi, I’m <em>Jocel.</em></h1><p class="lead">I run the backend for property businesses: organized leads, automated follow-up and websites that convert.</p><div class="dcta"><button class="btn b-line" type="button" onclick="openIntro()">${ic('play',16,2)}<span>Watch intro</span></button>${talkBtn()}<a class="dme-link" href="#about">More about me ${ic('arrow',15,2)}</a></div></div>
+  <a class="dme" href="#about" aria-label="About Jocel"><span class="dme-glow"></span><img src="assets/jocel-cutout.png" alt="Jocel Jualo" width="395" height="597"><span class="dme-b b1">${ic('brief',15,2)}6+ years as a VA</span><span class="dme-b b2">${ic('flow',15,2)}GoHighLevel Specialist</span><span class="dme-b b3">${ic('globe',15,2)}Based in the Philippines</span></a></div>
  <div class="toolbar"><div class="tb-lab"><small>My stack</small><b>Tools I work with</b></div><div class="marquee" role="region" aria-label="Tools I work with (scrolling; focus to pause)" tabindex="0"><div class="mq-track">${[...HANDS, ...HANDS].map((t, n) => `<span class="mq-item"${n >= HANDS.length ? ' aria-hidden="true"' : ''}>${LOGOS[t[0]] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#${LOGOS[t[0]][0]}" d="${LOGOS[t[0]][1]}"/></svg>` : logo(t[0], t[1], t[2], 22)}${esc(t[0])}</span>`).join('')}</div></div></div>
  <div class="dx-grid">
   <section class="dx-card dx-ghl">${hd('GoHighLevel builds','real-estate','Open Real Estate and GHL')}
@@ -1733,8 +1770,10 @@ V.dashboard = () => {
   </section>
   ${bcard('real-estate','home','Real Estate','Leasing, listings, maintenance and rentals.','re', `<div class="rburst" aria-hidden="true"><span class="rb-ring">${ic('home',26)}${RE_TOOLS.map((n, i, a) => { const t = TOOLS.flatMap(g => g[2]).find(x => x[0] === n), r = i / a.length * 2 * Math.PI; return `<span class="rb-tile" style="--x:${Math.sin(r).toFixed(3)};--y:${(-Math.cos(r)).toFixed(3)};--i:${i}" title="${esc(n)}">${logo(t[0], t[1], t[2], 30)}</span>`; }).join('')}</span><span class="rb-tag">Real Estate VA</span></div>`)}
   ${bcard('creative-studio','palette','Creative, Ads & SEO','Flyers, social posts, web banners, ad campaigns and local search.','cr', `<div class="bmix"><div class="bposts">${[['sonoran',1],['velora',1],['alderpeak',2],['lumeridge',1]].map(([id,n]) => `<img src="${BIMG(id,'post',n)}" alt="" loading="lazy">`).join('')}</div><img class="bmix-ad" src="assets/ads/ads-google-overview.jpg" alt="" loading="lazy"></div>`)}
-  ${bcard('about','user','About me','Real Estate VA and GoHighLevel Specialist. 6+ years.','me', `<img class="bme" src="assets/jocel-cutout.png" alt="" loading="lazy">`)}
-  ${bcard('partnership','dollar','Rates','Part-time, full-time or fixed projects.','rate', `<div class="brate"><b>$8–15</b><span>per hour</span></div>`)}
+  <section class="dx-card dx-rate"><span class="bi">${ic('dollar',18)}</span><h2>Let’s work together</h2><p>Flexible support that fits your business.</p>
+   <div class="dr-price"><b>$8–15</b><span>per hour</span></div>
+   <ul class="dr-plans">${[['users','Part-time','20 hrs / week'],['brief','Full-time','40 hrs / week'],['flow','GHL build','Fixed scope']].map(([i,t,d]) => `<li>${ic(i,16,2)}<b>${t}</b><small>${d}</small></li>`).join('')}</ul>
+   <div class="dr-acts"><a class="btn dr-see" href="#partnership">See rates ${ic('arrow',15,2)}</a>${talkBtn()}</div></section>
  </div>
  </div>`;
 };
