@@ -1294,6 +1294,21 @@ main.wrap{padding-bottom:72px}
 @media (max-width:1250px){.sup{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}.sup4{grid-template-columns:repeat(2,minmax(0,1fr))}.sup::before,.sup::after{display:none}}
 @media (max-width:980px){.seo{grid-template-columns:1fr}}
 @media (max-width:640px){.sup{grid-template-columns:1fr}.sup li{margin-top:0;padding-top:18px}.sup-ic{position:static;margin-bottom:12px}.seo-list li{grid-template-columns:auto minmax(0,1fr)}.seo-ok{display:none}}
+/* dashboard v3: merged creative card, fuller GHL card, idle Real Estate orbit */
+.dx .bcard[href="#creative-studio"]{grid-column:span 6!important}
+.bmix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;margin-top:auto;padding-top:14px;align-items:stretch}
+.bmix .bposts{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0}
+.bmix-ad{width:100%;height:100%;min-height:0;object-fit:cover;object-position:top left;border-radius:10px;border:1px solid var(--line);box-shadow:0 10px 20px -12px rgba(30,27,58,.45);background:#fff;transition:transform .25s}
+.bcard:hover .bmix-ad{transform:translateY(-4px)}
+.dx-bars{align-content:center;gap:24px}
+.dx-ghl .bshots{min-height:300px}
+.dx-ghl .bshots img{width:70%}
+.rb-tile{opacity:.6;transform:translate(calc(var(--x) * 74px),calc(var(--y) * 52px)) scale(.8)}
+.dx .bcard[href="#real-estate"] .rburst{min-height:190px}
+.rb-ring{animation:rb-pulse 2.6s ease-in-out infinite!important}
+@keyframes rb-pulse{0%,100%{box-shadow:inset 0 0 0 1px var(--line),0 0 0 7px rgba(168,85,247,.14)}50%{box-shadow:inset 0 0 0 1px var(--line),0 0 0 14px rgba(168,85,247,.06)}}
+@media (max-width:1180px){.dx .dx-grid>.bcard[href="#creative-studio"]{grid-column:1/-1!important}}
+@media (max-width:560px){.bmix{grid-template-columns:1fr}.bmix-ad{height:auto;aspect-ratio:16/10}}
 </style>
 </head>
 <body>
@@ -1717,8 +1732,7 @@ V.dashboard = () => {
    <div class="dx-fun">${[['New lead','Form, chat or ad'],['Instant follow-up','SMS and email'],['Appointment booked','Calendar and reminders'],['Deal or lease signed','Pipeline closed']].map(([t, d], k) => `<div style="--w:${100 - k * 14}%;--g:${['linear-gradient(90deg,#3B82F6,#6366F1)','linear-gradient(90deg,#8B5CF6,#A855F7)','linear-gradient(90deg,#EC4899,#F43F5E)','linear-gradient(90deg,#F97316,#FB923C)'][k]}"><b>${t}</b><small>${d}</small></div>`).join('')}</div>
   </section>
   ${bcard('real-estate','home','Real Estate','Leasing, listings, maintenance and rentals.','re', `<div class="rburst" aria-hidden="true"><span class="rb-ring">${ic('home',26)}${RE_TOOLS.map((n, i, a) => { const t = TOOLS.flatMap(g => g[2]).find(x => x[0] === n), r = i / a.length * 2 * Math.PI; return `<span class="rb-tile" style="--x:${Math.sin(r).toFixed(3)};--y:${(-Math.cos(r)).toFixed(3)};--i:${i}" title="${esc(n)}">${logo(t[0], t[1], t[2], 30)}</span>`; }).join('')}</span><span class="rb-tag">Real Estate VA</span></div>`)}
-  ${bcard('creative-studio','palette','Creative Studio','Flyers, posts and banners.','cr', `<div class="bposts">${[['sonoran',1],['velora',1],['alderpeak',2],['lumeridge',1],['ironcurrent',1],['aervanta',1]].map(([id,n]) => `<img src="${BIMG(id,'post',n)}" alt="" loading="lazy">`).join('')}</div>`)}
-  ${bcard('ads','mega','Ads and SEO','Campaign support and local search.','ads', `<img class="bshot1" src="assets/ads/ads-google-overview.jpg" alt="" loading="lazy">`)}
+  ${bcard('creative-studio','palette','Creative, Ads & SEO','Flyers, social posts, web banners, ad campaigns and local search.','cr', `<div class="bmix"><div class="bposts">${[['sonoran',1],['velora',1],['alderpeak',2],['lumeridge',1]].map(([id,n]) => `<img src="${BIMG(id,'post',n)}" alt="" loading="lazy">`).join('')}</div><img class="bmix-ad" src="assets/ads/ads-google-overview.jpg" alt="" loading="lazy"></div>`)}
   ${bcard('about','user','About me','Real Estate VA and GoHighLevel Specialist. 6+ years.','me', `<img class="bme" src="assets/jocel-cutout.png" alt="" loading="lazy">`)}
   ${bcard('partnership','dollar','Rates','Part-time, full-time or fixed projects.','rate', `<div class="brate"><b>$8–15</b><span>per hour</span></div>`)}
  </div>
