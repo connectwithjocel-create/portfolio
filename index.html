@@ -12,7 +12,7 @@
 <meta property="og:description" content="Your real estate operations and digital systems partner: property operations, GoHighLevel CRM and automation, and websites.">
 <meta property="og:image" content="og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23F26A21'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='700' font-size='38' fill='%23fff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230B8FD3'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='700' font-size='38' fill='%23fff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1462,6 +1462,47 @@ header.top{scrollbar-width:none}header.top::-webkit-scrollbar{display:none}
 .qr .mo,.qrows div{background:rgba(255,255,255,.16)}
 .quote .qr .btn{background:#fff!important;color:#252525!important;box-shadow:none!important}
 .quote .qr .btn svg{color:#3871C1}
+
+/* ===== full-width top bar, same shape as the reference ===== */
+.jm{display:none}
+.d2-head,.ptitle{display:none!important}
+.tbar{display:flex;align-items:center;gap:24px;min-height:136px;padding:24px 40px;background:var(--band);color:#fff}
+.tb-t{flex:1 1 300px;min-width:0}
+.tb-t h1{margin:0;font:700 clamp(26px,2.3vw,32px)/1.2 var(--b);letter-spacing:-.02em;color:#fff}
+.tb-t p{margin:5px 0 0;font-size:13.5px;line-height:1.45;color:#fff;max-width:46ch}
+.tb-t p:empty{display:none}
+.tb-s{flex:0 1 310px;display:flex;align-items:center;gap:6px;margin:0}
+.tb-s input{flex:1;min-width:0;height:42px;padding:0 20px;border:0;border-radius:99px;background:#fff;color:#252525;font:400 14px var(--b)}
+.tb-s input::placeholder{color:#6B7075}
+.tb-s button{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:42px;height:42px;border:1.5px solid #fff;border-radius:50%;color:#fff;cursor:pointer}
+.tb-s button:hover{background:rgba(255,255,255,.18)}
+.tbar :focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tb-r{flex:none;display:flex;align-items:center;gap:22px}
+.tb-r .btn,.tb-r .btn.b-green{background:#fff;color:#252525;border:0;box-shadow:none;border-radius:12px;min-height:42px;padding:0 18px;white-space:nowrap}
+.tb-r .btn svg{color:#3871C1}
+.tb-me{display:flex;align-items:center;gap:12px;text-align:right;text-decoration:none;color:#fff;white-space:nowrap}
+.tb-me b{display:block;font:700 16px/1.25 var(--b);color:#fff}
+.tb-me small{display:block;font-size:12.5px;color:#fff}
+.tb-me img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #fff}
+@media (min-width:1080px){
+ main.wrap{padding-top:30px}
+ header.top>.wrap{padding:0 0 18px}
+ header .me{flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:12px;height:136px;flex:none;padding:0 24px}
+ header .me img{display:none}
+ .jm{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--band);color:#fff;font:800 22px/1 var(--b);font-style:normal}
+ header .me b{font-size:18px;color:#19B5F1}
+ header .me small{font-size:11.5px;line-height:1.4;color:#fff}
+ nav.tabs{order:1;margin:0;gap:4px}
+ nav.tabs a{padding:12px 24px;border-radius:0;font-size:14.5px}
+ .hbtns{order:2;margin:0 24px;padding:18px 0;border-bottom:0;border-top:1px solid #3D3D3D}
+ .side-foot{margin:0 24px;padding:14px 0 0}
+}
+@media (min-width:1080px) and (max-width:1330px){.tb-me span{display:none}.tbar{padding:24px 28px;gap:18px}}
+@media (max-width:900px){.tbar{flex-wrap:wrap;gap:16px;padding:24px 20px}.tb-t{flex-basis:100%}.tb-t p{font-size:14.5px}.tb-s{flex:1 1 180px}.tb-me{display:none}}
+.dx2 .toolbar{margin-top:0}
+@media (min-width:901px){.tb-s{flex-basis:260px}}.tb-t p{max-width:54ch}
+@media (min-width:1080px){.tbar{height:136px;padding-top:12px;padding-bottom:12px}.tb-t h1{font-size:clamp(24px,2vw,30px)}.tb-t p{font-size:13px}nav.tabs a{padding:10px 24px}}
+@media (min-width:1080px) and (max-width:1400px){.tb-s{flex-basis:220px}.tbar{gap:18px;padding-left:32px;padding-right:32px}.tb-r{gap:16px}}
 </style>
 </head>
 <body>
@@ -1470,13 +1511,19 @@ header.top{scrollbar-width:none}header.top::-webkit-scrollbar{display:none}
 <header class="top">
  <div class="wrap">
   <div class="hrow">
-   <a class="me" href="#dashboard"><img src="assets/jocel-portrait.jpg" alt="" width="40" height="40"><span><b>Jocel Jualo</b><small>Real Estate VA. GoHighLevel Specialist.</small></span></a>
+   <a class="me" href="#dashboard"><i class="jm" aria-hidden="true">J</i><img src="assets/jocel-portrait.jpg" alt="" width="40" height="40"><span><b>Jocel Jualo</b><small>Real Estate VA. GoHighLevel Specialist.</small></span></a>
    <div class="hbtns" id="hbtns"></div>
   </div>
   <nav class="tabs" id="tabs" aria-label="Portfolio sections"></nav>
   <div class="side-foot">© 2026 Jocel Jualo<br><button class="linkbtn" type="button" data-open="pvDlg">Privacy Policy</button></div>
  </div>
 </header>
+
+<div class="tbar">
+ <div class="tb-t"><h1 id="tbT">Hi, I’m Jocel.</h1><p id="tbP"></p></div>
+ <form class="tb-s" id="tbS" role="search"><label class="sr" for="tbQ">Search my tools</label><input id="tbQ" type="search" placeholder="Search tools" autocomplete="off"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>
+ <div class="tb-r" id="tbR"></div>
+</div>
 
 <main id="main" class="wrap">
  <section class="view" id="v-dashboard" data-view="dashboard" aria-label="Dashboard"></section>
@@ -2083,6 +2130,7 @@ function show(hash){
  }
  mountView(k);
  $$('.view').forEach(v => v.classList.toggle('on', v.dataset.view === k));
+ { const hd = $('#v-' + k + ' :is(.d2-head,.ptitle)'); $('#tbT').textContent = hd ? hd.querySelector('h1').textContent : 'About me'; const sp = hd ? hd.querySelector('p') : null; $('#tbP').textContent = k === 'about' ? 'Real Estate VA and GoHighLevel Specialist' : sp ? sp.textContent : ''; }
  $$('#tabs a').forEach(a => { if (a.dataset.k !== k) a.removeAttribute('aria-current'); else a.setAttribute('aria-current','page'); });
  const act = $(`#tabs a[data-k="${k}"]`); if (act) act.scrollIntoView({block:'nearest', inline:'center'});
  sub = sub || pendingSub; pendingSub = null;
@@ -2091,6 +2139,8 @@ function show(hash){
  if (k === 'creative-studio' && sub) { const t = document.getElementById(sub); if (t) t.scrollIntoView(); }
  document.title = (k === 'dashboard' ? 'Jocel Jualo' : TABS.find(t => t[0] === k)[1] + ' · Jocel Jualo') + ' | Real Estate VA & GoHighLevel Specialist';
 }
+$('#tbR').innerHTML = `${talkBtn()}<a class="tb-me" href="#about"><span><b>Jocel Jualo</b><small>GHL Specialist</small></span><img src="assets/jocel-portrait.jpg" alt="" width="54" height="54"></a>`;
+$('#tbS').addEventListener('submit', e => { e.preventDefault(); const q = $('#tbQ').value.trim(); if (location.hash !== '#toolkit') location.hash = 'toolkit'; setTimeout(() => { const t = $('#tq'); t.value = q; t.dispatchEvent(new Event('input', { bubbles: true })); }, 60); });
 addEventListener('hashchange', () => show(location.hash));
 let pendingSub = null;
 function go(dest){ const [v, sub] = dest.split('#'); pendingSub = sub || null; if (location.hash === '#' + v) show('#' + v); else location.hash = v; }
